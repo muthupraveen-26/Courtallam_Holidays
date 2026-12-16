@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Rooms in Courtallam &amp; Accommodation | Courtallam Holidays</title>
+  <meta name="description" content="Looking for rooms in Courtallam? Browse our selection of the best rooms, hotels, and Courtallam accommodation options for families and couples.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/nav.css?v=36">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Hotel grid (normal mode) */
+    .hotel-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+    @media(max-width:900px){ .hotel-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:480px){ .hotel-grid{ grid-template-columns:repeat(2,1fr); gap:0.75rem; } }
+
+    /* Hotel card */
+    .hotel-card { display:block; text-decoration:none; color:inherit; border-radius:var(--radius-md); overflow:hidden; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.08); transition:transform .22s,box-shadow .22s; }
+    .hotel-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,0.14); }
+    .hotel-card-img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+    .hotel-card-body { padding:0.65rem 0.85rem 0.8rem; }
+    .hotel-card-name { font-size:0.95rem; font-weight:700; color:var(--text); margin:0 0 0.25rem; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .hotel-card-location { font-size:0.78rem; color:var(--text-light); display:flex; align-items:center; gap:3px; }
+
+    /* Smart room grid */
+    .smart-room-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+    @media(max-width:900px){ .smart-room-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:480px){ .smart-room-grid{ grid-template-columns:1fr; } }
+
+    .smart-room-card { display:block; text-decoration:none; color:inherit; border-radius:var(--radius-md); overflow:hidden; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,0.08); transition:transform .2s,box-shadow .2s; }
+    .smart-room-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,0.14); }
+    .smart-room-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+    .smart-room-body { padding:0.85rem 1rem; }
+    .smart-room-hotel { font-size:0.72rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.2rem; }
+    .smart-room-name { font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:0.3rem; }
+    .smart-room-price { font-size:1.05rem; font-weight:800; color:var(--primary-dark); }
+    .smart-room-meta { font-size:0.75rem; color:var(--text-light); margin-top:0.2rem; }
+
+    /* Price chips */
+    .price-filter-bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; background:#fff; border-radius:var(--radius-md); padding:0.8rem 1rem; margin-bottom:1.25rem; box-shadow:0 1px 6px rgba(0,0,0,0.07); }
+    .price-filter-bar label { font-size:0.85rem; font-weight:600; color:var(--text); white-space:nowrap; }
+    .price-chip { padding:0.3rem 0.85rem; border-radius:999px; font-size:0.82rem; font-weight:600; border:1.5px solid var(--border); background:#fff; color:var(--text); cursor:pointer; transition:all .15s; }
+    .price-chip.active, .price-chip:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+    /* Search summary */
+    .search-summary-bar { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; border-radius:var(--radius-md); padding:0.85rem 1.25rem; margin-bottom:1.25rem; display:flex; align-items:center; flex-wrap:wrap; gap:0.75rem; font-size:0.875rem; }
+    .search-summary-bar a { color:rgba(255,255,255,0.85); text-decoration:underline; font-size:0.8rem; margin-left:auto; }
+
+    /* Shimmer */
+    .hotel-card-shimmer { border-radius:var(--radius-md); overflow:hidden; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.07); }
+    .hotel-card-shimmer .shimmer-img { width:100%; aspect-ratio:4/3; }
+    .hotel-card-shimmer .shimmer-body { padding:0.65rem 0.85rem 0.8rem; }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div style="display:flex;align-items:center;"><img src="images/logo.png" alt="Logo" style="height:52px;margin-right:10px;"><div style="display:inline-flex;flex-direction:column;line-height:1;"><span style="font-size:1.35rem;font-weight:700;color:inherit;white-space:nowrap;">Courtallam Holidays</span><span style="font-size:0.68rem;font-weight:600;letter-spacing:2.5px;color:var(--accent);margin-top:2px;white-space:nowrap;">BY TOURVER</span></div></div>
+      </a>
+      <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link active" style="color:var(--primary);">Rooms</a>
+        <a href="transport.html" class="nav-link">Transportation</a>
+        <a href="packages.html" class="nav-link">Holiday Packages</a>
+        <a href="sabarimala.html" class="nav-link">Sabarimala</a>
+        <a href="custom-trip.html" class="nav-link">Custom Trip</a>
+        <a href="booking-status.html" class="nav-link">Booking Status</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="section section-dark text-center" style="padding:var(--spacing-2xl) 0;">
+    <div class="container fade-in">
+      <h1 id="page-title">Best Rooms in Courtallam &amp; Accommodation</h1>
+      <p id="page-subtitle" style="max-width:600px;margin:0 auto;">Choose a hotel to explore all available room categories and find your perfect stay among the best Courtallam hotels.</p>
+    </div>
+  </header>
+
+  <section class="section section-light">
+    <div class="container">
+
+      <div id="search-summary-bar" class="search-summary-bar" style="display:none;">
+        <i data-lucide="search" style="width:16px;height:16px;flex-shrink:0;"></i>
+        <span id="search-summary-text"></span>
+        <a href="rooms.html">Clear search &times;</a>
+      </div>
+
+      <div id="price-filter-section" style="display:none;">
+        <div class="price-filter-bar">
+          <label>Price Range:</label>
+          <button class="price-chip active" data-min="0" data-max="99999" onclick="setPriceFilter(this)">All</button>
+          <button class="price-chip" data-min="0" data-max="1500" onclick="setPriceFilter(this)">Under ₹1,500</button>
+          <button class="price-chip" data-min="1500" data-max="3000" onclick="setPriceFilter(this)">₹1,500 – ₹3,000</button>
+          <button class="price-chip" data-min="3000" data-max="5000" onclick="setPriceFilter(this)">₹3,000 – ₹5,000</button>
+          <button class="price-chip" data-min="5000" data-max="99999" onclick="setPriceFilter(this)">₹5,000+</button>
+          <span id="price-filter-count" style="font-size:0.8rem;color:var(--text-light);margin-left:auto;"></span>
+        </div>
+      </div>
+
+      <p id="hotel-count" style="font-weight:600;color:var(--text-light);margin-bottom:1.25rem;" class="fade-in">Loading...</p>
+      <div id="rooms-container" class="hotel-grid"></div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p style="color:var(--text-light);">&copy; 2026 Courtallam Holidays by Tourver. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/prices.js?v=43"></script>
+  <script src="js/data.js?v=43"></script>
+  <script src="js/main.js?v=43"></script>
+  <script>
+    // ── All state variables ──
+    var _allSmartRooms = [];
+    var _hotelMap = {};
+    var _checkin = '';
+    var _checkout = '';
+
+    // ── Helpers (defined FIRST so they can be called anywhere) ──
+
+    function shimmerCard() {
+      return '<div class="hotel-card-shimmer"><div class="skeleton shimmer-img"></div><div class="shimmer-body"><div class="skeleton skeleton-text" style="width:70%;height:16px;margin-bottom:8px;"></div><div class="skeleton skeleton-text" style="width:50%;height:12px;"></div></div></div>';
+    }
+
+    function setCount(msg) {
+      document.getElementById('hotel-count').textContent = msg;
+    }
+
+    // ── Smart Room Card ──
+    function createSmartRoomCard(room, index) {
+      var isTopMatch = (index === 0);
+      var hotelName = '';
+      var hotelLocation = '';
+      if (_hotelMap[room.hotel_id]) {
+        hotelName = _hotelMap[room.hotel_id].name || '';
+        hotelLocation = _hotelMap[room.hotel_id].location || '';
+      }
+
+      var images = [];
+      try {
+        images = room.images ? (typeof room.images === 'string' ? JSON.parse(room.images) : room.images) : [];
+      } catch(e) {}
+      if (!Array.isArray(images) || images.length === 0) {
+        images = room.image ? [room.image] : ['images/gallery_1.png'];
+      }
+      var imgSrc = images[0] || 'images/gallery_1.png';
+
+      var detailUrl = 'room-detail.html?id=' + room.id + '&checkin=' + _checkin + '&checkout=' + _checkout;
+
+      var d1 = new Date(_checkin), d2 = new Date(_checkout);
+      var nights = Math.ceil((d2 - d1) / 86400000);
+      if (nights < 1 || isNaN(nights)) nights = 1;
+
+      var pricing = getCurrentPrice(room);
+      var price = pricing.price || room.price || 0;
+      var totalPrice = price * nights;
+
+      var topMatchBadge = isTopMatch ? '<div style="position: absolute; top: 10px; right: 10px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 4px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); z-index: 10;"><i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Top Match</div>' : '';
+      var borderStyle = isTopMatch ? 'border: 2px solid #fbbf24; box-shadow: 0 4px 20px rgba(251, 191, 36, 0.4); background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); transform: scale(1.02);' : '';
+      
+      
+      var imagesJson = JSON.stringify(images).replace(/"/g, '&quot;');
+      return '<a href="' + detailUrl + '" class="smart-room-card fade-in" style="position: relative; ' + borderStyle + '">' +
+        topMatchBadge +
+        '<img src="' + imgSrc + '" alt="' + room.name + '" style="cursor:zoom-in;" onclick="event.preventDefault(); event.stopPropagation(); if(window.openImagePreview) window.openImagePreview(' + imagesJson + ', 0);" loading="lazy">' +
+        '<div class="smart-room-body">' +
+          (hotelName ? '<div class="smart-room-hotel" style="display:flex; justify-content:space-between;">' +
+            '<span>' + hotelName + '</span>' +
+            (hotelLocation ? '<span style="color:var(--text-light); text-transform:none; font-weight:500; font-size:0.7rem;"><i data-lucide="map-pin" style="width:10px;height:10px;"></i> ' + hotelLocation + '</span>' : '') +
+          '</div>' : '') +
+          '<div class="smart-room-name" style="display:flex; align-items:center;">' + room.name + '</div>' +
+          '<div class="smart-room-price">&#8377;' + totalPrice.toLocaleString() +
+            ' <span style="font-size:0.75rem;font-weight:400;color:var(--text-light);">for ' + nights + ' night' + (nights > 1 ? 's' : '') + '</span></div>' +
+          '<div class="smart-room-meta">&#8377;' + price.toLocaleString() + '/night' +
+            (room.capacity ? ' &nbsp;&middot;&nbsp; Up to ' + room.capacity : '') + '</div>' +
+        '</div>' +
+        '</a>';
+    }
+
+    // ── Apply price filter to cached rooms ──
+    window.applySmartFilter = function(priceMin, priceMax) {
+      var filtered = _allSmartRooms.filter(function(room) {
+        var pricing = getCurrentPrice(room);
+        var p = (pricing && pricing.price) ? pricing.price : (room.price || 0);
+        return p >= priceMin && p <= priceMax;
+      });
+
+      // Sort by price ascending
+      filtered.sort(function(a, b) {
+        var pa = getCurrentPrice(a); pa = (pa && pa.price) ? pa.price : (a.price || 0);
+        var pb = getCurrentPrice(b); pb = (pb && pb.price) ? pb.price : (b.price || 0);
+        return pa - pb;
+      });
+
+      setCount(filtered.length + ' Room' + (filtered.length !== 1 ? 's' : '') + ' Found');
+      document.getElementById('price-filter-count').textContent = filtered.length + ' match' + (filtered.length !== 1 ? 'es' : '');
+
+      var container = document.getElementById('rooms-container');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem;">' +
+          '<h3 style="color:var(--primary-dark);margin-bottom:0.5rem;">No Rooms Found</h3>' +
+          '<p style="color:var(--text-light);">Try a different price range or <a href="rooms.html">browse all hotels</a>.</p>' +
+          '</div>';
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = filtered.map(createSmartRoomCard).join('');
+      lucide.createIcons();
+      container.querySelectorAll('.fade-in').forEach(function(el) {
+        setTimeout(function() { el.classList.add('visible'); }, 100);
+      });
+    };
+
+    window.setPriceFilter = function(btn) {
+      document.querySelectorAll('.price-chip').forEach(function(c) { c.classList.remove('active'); });
+      btn.classList.add('active');
+      applySmartFilter(parseInt(btn.dataset.min), parseInt(btn.dataset.max));
+    };
+
+    // ── Hotel Card ──
+    function createHotelCard(hotel) {
+      var images = [];
+      try { images = hotel.images ? (typeof hotel.images === 'string' ? JSON.parse(hotel.images) : hotel.images) : []; } catch(e) {}
+      if (!Array.isArray(images)) images = [];
+      var primaryImage = (images.length > 0 && images[0]) ? images[0] : 'images/gallery_1.png';
+      var locationText = hotel.location || 'Courtallam, Tenkasi';
+      var targetUrl = 'hotel-detail.html?id=' + hotel.id;
+      var hcId = 'hc-' + hotel.id;
+
+      var imgSection;
+      if (images.length > 1) {
+        var slides = images.map(function(src, i) {
+          return '<div class="hc-slide-' + hcId + '" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:' + (i === 0 ? 1 : 0) + ';transition:opacity 0.35s ease;">' +
+            '<img src="' + src + '" alt="' + hotel.name + '" class="hotel-card-img" style="width:100%;height:100%;object-fit:cover;" loading="lazy">' +
+            '</div>';
+        }).join('');
+        imgSection = '<div style="position:relative;overflow:hidden;aspect-ratio:4/3;touch-action:pan-y;" id="' + hcId + '">' + slides +
+          '<button type="button" onclick="event.preventDefault();event.stopPropagation();hotelCardSlide(\'' + hcId + '\',-1)" style="position:absolute;left:5px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(0,0,0,0.4);border:none;border-radius:50%;width:26px;height:26px;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i data-lucide="chevron-left" style="width:13px;height:13px;"></i></button>' +
+          '<button type="button" onclick="event.preventDefault();event.stopPropagation();hotelCardSlide(\'' + hcId + '\',1)" style="position:absolute;right:5px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(0,0,0,0.4);border:none;border-radius:50%;width:26px;height:26px;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i data-lucide="chevron-right" style="width:13px;height:13px;"></i></button>' +
+          '<div style="position:absolute;bottom:5px;left:50%;transform:translateX(-50%);display:flex;gap:3px;z-index:10;">' +
+          images.map(function(_, i) { return '<span class="hc-dot-' + hcId + '" style="width:5px;height:5px;border-radius:50%;background:' + (i === 0 ? '#fff' : 'rgba(255,255,255,0.5)') + ';display:inline-block;"></span>'; }).join('') +
+          '</div></div>';
+      } else {
+        imgSection = '<img src="' + primaryImage + '" alt="' + hotel.name + '" class="hotel-card-img" loading="lazy">';
+      }
+
+      return '<a href="' + targetUrl + '" class="hotel-card fade-in" aria-label="' + hotel.name + '">' +
+        imgSection +
+        '<div class="hotel-card-body">' +
+          '<h3 class="hotel-card-name">' + hotel.name + '</h3>' +
+          '<div class="hotel-card-location"><i data-lucide="map-pin" style="width:12px;height:12px;"></i><span>' + locationText + '</span></div>' +
+        '</div>' +
+        '</a>';
+    }
+
+    window.hotelCardSlide = function(hcId, delta) {
+      var wrapper = document.getElementById(hcId);
+      if (!wrapper) return;
+      var slides = wrapper.querySelectorAll('.hc-slide-' + hcId);
+      var dots = document.querySelectorAll('.hc-dot-' + hcId);
+      if (slides.length <= 1) return;
+      var cur = Array.from(slides).findIndex(function(s) { return parseFloat(s.style.opacity) > 0.5; });
+      slides[cur].style.opacity = '0';
+      if (dots[cur]) dots[cur].style.background = 'rgba(255,255,255,0.5)';
+      cur = (cur + delta + slides.length) % slides.length;
+      slides[cur].style.opacity = '1';
+      if (dots[cur]) dots[cur].style.background = '#fff';
+    };
+
+    var cardTouchStartX = 0;
+      var cardTouchStartY = 0;
+      var cardTouchEndX = 0;
+      document.addEventListener('touchstart', function(e) {
+        var card = e.target.closest('div[id^="hc-"]');
+        if (card) {
+          cardTouchStartX = e.changedTouches[0].clientX;
+          cardTouchStartY = e.changedTouches[0].clientY;
+        }
+      }, {passive: true});
+      document.addEventListener('touchmove', function(e) {
+        var card = e.target.closest('div[id^="hc-"]');
+        if (card) {
+          var diffX = Math.abs(e.changedTouches[0].clientX - cardTouchStartX);
+          var diffY = Math.abs(e.changedTouches[0].clientY - cardTouchStartY);
+          if (diffX > diffY && diffX > 10) {
+            if (e.cancelable) e.preventDefault();
+          }
+        }
+      }, {passive: false});
+      document.addEventListener('touchend', function(e) {
+        var card = e.target.closest('div[id^="hc-"]');
+        if (card) {
+          cardTouchEndX = e.changedTouches[0].clientX;
+          var hcId = card.id;
+          if (cardTouchEndX < cardTouchStartX - 40) window.hotelCardSlide(hcId, 1);
+          if (cardTouchEndX > cardTouchStartX + 40) window.hotelCardSlide(hcId, -1);
+        }
+      });
+
+    // ── Main Entry Point ──
+    document.addEventListener('DOMContentLoaded', function() {
+      lucide.createIcons();
+
+      var urlParams = new URLSearchParams(window.location.search);
+      _checkin  = urlParams.get('checkin')  || '';
+      _checkout = urlParams.get('checkout') || '';
+      var persons  = parseInt(urlParams.get('persons')  || '0');
+      var children = parseInt(urlParams.get('children') || '0');
+      var totalGuests = persons + children;
+      var isSmartSearch = (_checkin !== '' && _checkout !== '');
+
+      if (isSmartSearch) {
+        // ── Smart Search Mode ──
+        document.getElementById('page-title').textContent = 'Available Rooms';
+        document.getElementById('page-subtitle').textContent = 'Smart suggestions based on your dates — rooms from all hotels filtered by availability and price.';
+        document.getElementById('search-summary-bar').style.display = 'flex';
+        document.getElementById('price-filter-section').style.display = 'block';
+        document.getElementById('rooms-container').className = 'smart-room-grid';
+        lucide.createIcons();
+
+        var summaryParts = [];
+        if (_checkin)  summaryParts.push('Check-in: <strong>' + _checkin + '</strong>');
+        if (_checkout) summaryParts.push('Check-out: <strong>' + _checkout + '</strong>');
+        if (persons > 0)  summaryParts.push('<strong>' + persons + '</strong> adult' + (persons > 1 ? 's' : ''));
+        if (children > 0) summaryParts.push('<strong>' + children + '</strong> child' + (children > 1 ? 'ren' : ''));
+        document.getElementById('search-summary-text').innerHTML = summaryParts.join(' &nbsp;|&nbsp; ');
+
+        // Show shimmer
+        var container = document.getElementById('rooms-container');
+        container.innerHTML = shimmerCard().repeat(6);
+        setCount('Finding matching rooms...');
+
+        // Fetch rooms + hotels
+        Promise.all([
+          fetch('/api/rooms?t=' + Date.now()),
+          fetch('/api/hotels?t=' + Date.now())
+        ]).then(function(responses) {
+          return Promise.all(responses.map(function(r) { return r.json(); }));
+        }).then(function(results) {
+          var allRooms  = results[0];
+          var allHotels = results[1];
+
+          // Build hotel map with full objects
+          _hotelMap = {};
+          allHotels.forEach(function(h) { _hotelMap[h.id] = h; });
+
+          // Filter rooms by exact guest capacity; keep all if available and no guests searched
+          _allSmartRooms = allRooms.filter(function(room) {
+            // If explicitly marked unavailable, skip
+            if (room.available === false || room.available === 0) return false;
+            // If guests specified, check exact capacity
+            if (totalGuests > 0 && room.capacity) {
+              var nums = room.capacity.match(/\d+/g);
+              if (nums) {
+                var cap = nums.reduce(function(s, n) { return s + parseInt(n); }, 0);
+                if (totalGuests !== cap) return false; // EXACT MATCH
+              }
+            }
+            return true;
+          });
+
+          // If no rooms pass capacity filter, show all available rooms anyway
+          if (_allSmartRooms.length === 0) {
+            _allSmartRooms = allRooms.filter(function(room) {
+              return room.available !== false && room.available !== 0;
+            });
+          }
+
+          applySmartFilter(0, 99999);
+
+        }).catch(function(err) {
+          console.error('Smart search fetch error:', err);
+          setCount('Error loading rooms.');
+          document.getElementById('rooms-container').innerHTML =
+            '<div style="grid-column:1/-1;text-align:center;padding:3rem;">' +
+            '<p style="color:var(--text-light);">Could not load rooms. <a href="rooms.html?">Try again</a></p>' +
+            '</div>';
+        });
+
+      } else {
+        // ── Normal Hotel Listing Mode ──
+        var container = document.getElementById('rooms-container');
+        container.innerHTML = shimmerCard().repeat(6);
+        setCount('Loading hotels...');
+
+        fetch('/api/hotels?t=' + Date.now())
+          .then(function(r) { return r.json(); })
+          .then(function(dbHotels) {
+            var hotels = (dbHotels && dbHotels.length > 0) ? dbHotels : (appData.hotels || []);
+            container.innerHTML = '';
+            setCount(hotels.length + ' Hotel' + (hotels.length !== 1 ? 's' : '') + ' Found');
+            if (hotels.length === 0) {
+              container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:4rem 2rem;"><h3 style="color:var(--primary-dark);">No Hotels Found</h3><p style="color:var(--text-light);">Please check back later.</p></div>';
+              lucide.createIcons();
+              return;
+            }
+            container.innerHTML = hotels.map(createHotelCard).join('');
+            lucide.createIcons();
+            container.querySelectorAll('.fade-in').forEach(function(el) {
+              setTimeout(function() { el.classList.add('visible'); }, 200);
+            });
+          })
+          .catch(function(err) {
+            console.error('Hotel fetch error:', err);
+            var hotels = appData.hotels || [];
+            setCount(hotels.length + ' Hotels Found');
+            container.innerHTML = hotels.map(createHotelCard).join('');
+            lucide.createIcons();
+          });
+      }
+    });
+  </script>
+
+<script>
+  window.addEventListener('load', function() {
+    fetch('/api/track-view', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: window.location.pathname })
+    }).catch(function(e) { console.error('Analytics error:', e); });
+  });
+
+    window.filterAndRenderHotels = function() {
+      if (!window._loadedHotels) return;
+      const catVal = document.getElementById('hotel-sort-select').value;
+      
+      let filteredHotels = window._loadedHotels;
+      if (catVal && catVal !== 'all') {
+          filteredHotels = window._loadedHotels.filter(h => h.category === catVal);
+      }
+      
+      setCount(filteredHotels.length + ' Hotels Found');
+      const roomsContainer = document.getElementById('rooms-container');
+      
+      if (filteredHotels.length === 0) {
+          roomsContainer.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:4rem 2rem;"><h3 style="color:var(--primary-dark);">No Hotels Found</h3><p style="color:var(--text-light);">There are currently no hotels available in this category.</p></div>';
+      } else {
+          roomsContainer.innerHTML = filteredHotels.map(h => createHotelCard(h)).join('');
+      }
+      lucide.createIcons();
+    };
+
+</script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Trip Builder | Courtallam Holidays</title>
+  <meta name="description" content="Plan your custom tour, stay and transport itinerary for Courtallam, Tenkasi, and South India with Courtallam Holidays.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/main.css?v=34">
+  <link rel="stylesheet" href="css/nav.css?v=36">
+  <link rel="stylesheet" href="css/components.css?v=34">
+  <style>
+    .progress-bar-wrap {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .progress-bar-wrap::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border);
+      z-index: 1;
+    }
+    .progress-step-indicator {
+      width: 14%;
+      height: 3px;
+      background: var(--primary);
+      position: absolute;
+      top: 16px;
+      left: 0;
+      z-index: 2;
+      transition: width 0.3s ease;
+    }
+    .step-bubble {
+      position: relative;
+      z-index: 3;
+      background: #ffffff;
+      border: 3px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      transition: all 0.25s;
+    }
+    .step-bubble.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .step-bubble.done {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .wizard-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .wizard-step { display: none; }
+    .wizard-step.active { display: block; }
+    .step-title {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 0.5rem;
+    }
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      pt: 1rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div style="display:flex;align-items:center;">
+          <img src="images/logo.png" alt="Logo" style="height:52px;margin-right:10px;">
+          <div style="display:inline-flex;flex-direction:column;line-height:1;">
+            <span style="font-size:1.35rem;font-weight:700;color:inherit;white-space:nowrap;">Courtallam Holidays</span>
+            <span style="font-size:0.68rem;font-weight:600;letter-spacing:2.5px;color:var(--accent);margin-top:2px;white-space:nowrap;">BY TOURVER</span>
+          </div>
+        </div>
+      </a>
+      <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="transport.html" class="nav-link">Transportation</a>
+        <a href="packages.html" class="nav-link">Holiday Packages</a>
+        <a href="sabarimala.html" class="nav-link">Sabarimala</a>
+        <a href="custom-trip.html" class="nav-link active">Custom Trip</a>
+        <a href="booking-status.html" class="nav-link">Booking Status</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="section section-dark text-center" style="padding: var(--spacing-2xl) 0;">
+    <div class="container">
+      <h1 style="color: #ffffff !important; opacity: 1 !important; visibility: visible !important;">Custom Trip</h1>
+      <p style="max-width: 600px; margin: 0 auto; color: rgba(255,255,255,0.92) !important;">Tell us your preferences and our travel planners will prepare a personalized itinerary &amp; quotation.</p>
+    </div>
+  </header>
+
+  <!-- Content Section -->
+  <section class="section section-light">
+    <div class="container" style="max-width: 850px;">
+      
+      <div class="progress-bar-wrap">
+        <div class="progress-step-indicator" id="indicator"></div>
+        <div class="step-bubble active" id="b1">1</div>
+        <div class="step-bubble" id="b2">2</div>
+        <div class="step-bubble" id="b3">3</div>
+        <div class="step-bubble" id="b4">4</div>
+        <div class="step-bubble" id="b5">5</div>
+        <div class="step-bubble" id="b6">6</div>
+        <div class="step-bubble" id="b7">7</div>
+      </div>
+
+      <div class="wizard-card">
+        <form id="customTripForm" onsubmit="handleFormSubmit(event)">
+          <!-- Step 1 -->
+          <div class="wizard-step active" id="step1">
+            <div class="step-title">Step 1: Destination</div>
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Where would you like to travel?</label>
+              <select id="destination" class="form-control">
+                <option value="Courtallam & Tenkasi">Courtallam & Tenkasi Waterfalls</option>
+                <option value="Sabarimala & Kerala Circuit">Sabarimala & Temple Circuit</option>
+                <option value="Kanyakumari & Rameshwaram">Kanyakumari & Rameshwaram</option>
+                <option value="Munnar & Kerala Backwaters">Munnar & Kerala Backwaters</option>
+                <option value="Custom Multiple Destinations">Multiple Destinations</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="wizard-step" id="step2">
+            <div class="step-title">Step 2: Dates & Group Size</div>
+            <div class="form-group mb-3">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Travel Start Date *</label>
+              <input type="date" id="startDate" class="form-control" required>
+            </div>
+            <div class="form-group mb-3">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Number of Days *</label>
+              <input type="number" id="numDays" class="form-control" min="1" value="2" required>
+            </div>
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Total Passengers (Adults + Children) *</label>
+              <input type="number" id="numPeople" class="form-control" min="1" value="4" required>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="wizard-step" id="step3">
+            <div class="step-title">Step 3: Transportation Requirement</div>
+            <div class="form-group mb-3">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Select Vehicle Type</label>
+              <select id="vehicle" class="form-control">
+                <option value="7 Seater">7 Seater</option>
+                <option value="5 Seater Sedan">5 Seater Sedan / Car</option>
+                <option value="12 Seater Tempo Traveller">12 Seater Tempo Traveller</option>
+                <option value="Auto (Local)">Auto (Local short transfers)</option>
+                <option value="No Transport Needed">No Transport (Stay Only)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Pickup Location</label>
+              <input type="text" id="pickup" class="form-control" placeholder="e.g. Tenkasi Stn / Madurai Airport / Home">
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="wizard-step" id="step4">
+            <div class="step-title">Step 4: Accommodation Requirement</div>
+            <div class="form-group mb-3">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Room Preference</label>
+              <select id="accommodation" class="form-control">
+                <option value="AC Deluxe Room">AC Deluxe Room</option>
+                <option value="Non-AC Standard Room">Non-AC Standard Room</option>
+                <option value="Family Suite / Cottage">Family Suite / Cottage</option>
+                <option value="Dormitory / Group Room">Dormitory / Group Room</option>
+                <option value="No Room Needed">No Accommodation (Transport Only)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Number of Rooms Required</label>
+              <input type="number" id="numRooms" class="form-control" min="0" value="1">
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="wizard-step" id="step5">
+            <div class="step-title">Step 5: Places You Want To Visit</div>
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Sightseeing / Key Places</label>
+              <textarea id="placesToVisit" class="form-control" rows="3" placeholder="e.g. Main Falls, Five Falls, Old Courtallam, Kasiviswanathar Temple, Gundar Dam..."></textarea>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="wizard-step" id="step6">
+            <div class="step-title">Step 6: Additional Requirements</div>
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Special Notes or Requests</label>
+              <textarea id="specialNotes" class="form-control" rows="3" placeholder="e.g. Early check-in, ground floor room for seniors, food recommendations..."></textarea>
+            </div>
+          </div>
+
+          <!-- Step 7 -->
+          <div class="wizard-step" id="step7">
+            <div class="step-title">Step 7: Contact Information & Submit</div>
+            <div class="form-group mb-3">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Full Name *</label>
+              <input type="text" id="custName" class="form-control" placeholder="e.g. Ramesh Babu" required>
+            </div>
+            <div class="form-group mb-3">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Mobile Number *</label>
+              <input type="tel" id="custPhone" class="form-control" placeholder="e.g. 9876543210" required>
+            </div>
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Email Address (Optional)</label>
+              <input type="email" id="custEmail" class="form-control" placeholder="ramesh@example.com">
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="btn btn-outline" id="prevBtn" onclick="changeStep(-1)" style="display:none;">Back</button>
+            <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">Next Step</button>
+          </div>
+        </form>
+
+        <div id="successCard" style="display:none; text-align:center; padding:2rem 1rem;">
+          <div style="font-size:3rem; color:var(--primary); margin-bottom:1rem;"><i data-lucide="check-circle-2" style="width:64px;height:64px;color:var(--primary);"></i></div>
+          <h2 style="color:var(--primary-dark); margin-top:0;">Custom Trip Enquiry Submitted!</h2>
+          <p style="color:var(--text-light); font-size:1.05rem;">Your Enquiry ID is: <strong id="resEnquiryCode" style="color:var(--primary); font-size:1.25rem;"></strong></p>
+          <p style="color:var(--text-light);">Our travel specialist will prepare your custom quotation and reach out on WhatsApp.</p>
+          <a id="waLink" href="#" target="_blank" class="btn" style="background:#25D366; color:white; padding:12px 24px; text-decoration:none; font-weight:600; margin-top:1rem; display:inline-block;"><i data-lucide="message-square" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;"></i> Continue on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container grid grid-cols-3">
+      <div>
+        <a href="index.html" class="nav-brand mb-2" style="padding: 0;">
+          <div style="display: flex; align-items: center;"><img src="images/logo.png" alt="Logo"
+              style="height: 80px; margin-right: 12px; margin-top: -10px; margin-bottom: -10px;">
+            <div style="display: inline-flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.5rem; font-weight: 700; color: inherit; white-space: nowrap;">Courtallam Holidays</span><span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; color: var(--accent); margin-top: 2px; white-space: nowrap;">BY TOURVER</span>
+            </div>
+          </div>
+        </a>
+        <p style="color: var(--text-light); max-width: 300px;">Your trusted partner for memorable stays and experiences in the Spa of South India.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="packages.html">Travel Packages</a>
+          <a href="rooms.html">Rooms & Stays</a>
+          <a href="transport.html">Transport</a>
+          <a href="sabarimala.html">Sabarimala</a>
+          <a href="custom-trip.html">Custom Trip</a>
+          <a href="booking-status.html">Booking Status</a>
+          <a href="about.html">About Us</a>
+        </div>
+      </div>
+      <div>
+        <h3>Contact Info</h3>
+        <div class="footer-links" style="gap: var(--spacing-md);">
+          <div style="display: flex; gap: 10px; color: var(--text-light);" class="contact-phone-text">
+            <i data-lucide="phone"></i> +91 73392 84010
+          </div>
+          <div style="display: flex; gap: 10px; color: var(--text-light);" class="contact-email-text">
+            <i data-lucide="mail"></i> bookings@courtallamseasons.com
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom"
+      style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>&copy; 2026 Courtallam Holidays by Tourver. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Mobile nav toggle
+    const toggle = document.querySelector('.mobile-toggle');
+    const links = document.querySelector('.nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', () => {
+        links.classList.toggle('active');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      document.querySelectorAll('input[type="date"]').forEach(input => {
+        input.setAttribute('min', today);
+      });
+    });
+
+    let currentStep = 1;
+    const totalSteps = 7;
+
+    function updateStepUI() {
+      document.querySelectorAll('.wizard-step').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === currentStep);
+      });
+
+      for (let i = 1; i <= totalSteps; i++) {
+        const bubble = document.getElementById(`b${i}`);
+        if (bubble) {
+          bubble.classList.toggle('active', i === currentStep);
+          bubble.classList.toggle('done', i < currentStep);
+        }
+      }
+
+      const pct = ((currentStep - 1) / (totalSteps - 1)) * 100;
+      document.getElementById('indicator').style.width = `${Math.max(pct, 14)}%`;
+
+      document.getElementById('prevBtn').style.display = currentStep > 1 ? 'inline-block' : 'none';
+      document.getElementById('nextBtn').textContent = currentStep === totalSteps ? 'Submit Custom Trip' : 'Next Step';
+    }
+
+    function changeStep(delta) {
+      if (delta === 1 && currentStep === totalSteps) {
+        document.getElementById('customTripForm').requestSubmit();
+        return;
+      }
+      if (delta === 1 && !validateCurrentStep()) return;
+
+      currentStep += delta;
+      currentStep = Math.max(1, Math.min(totalSteps, currentStep));
+      updateStepUI();
+    }
+
+    function validateCurrentStep() {
+      if (currentStep === 2) {
+        if (!document.getElementById('startDate').value) {
+          alert('Please select a travel start date.'); return false;
+        }
+      }
+      return true;
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('nextBtn');
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const payload = {
+        name: document.getElementById('custName').value,
+        phone: document.getElementById('custPhone').value,
+        email: document.getElementById('custEmail').value,
+        service_type: "Custom Trip - " + document.getElementById('destination').value,
+        travel_date: document.getElementById('startDate').value,
+        passengers: document.getElementById('numPeople').value,
+        requirements: {
+          duration_days: document.getElementById('numDays').value,
+          vehicle_preference: document.getElementById('vehicle').value,
+          pickup_location: document.getElementById('pickup').value,
+          accommodation_preference: document.getElementById('accommodation').value,
+          num_rooms: document.getElementById('numRooms').value,
+          places_to_visit: document.getElementById('placesToVisit').value,
+          special_notes: document.getElementById('specialNotes').value
+        }
+      };
+
+      try {
+        const res = await fetch('/api/enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          document.getElementById('customTripForm').style.display = 'none';
+          document.querySelector('.progress-bar-wrap').style.display = 'none';
+          const successCard = document.getElementById('successCard');
+          successCard.style.display = 'block';
+          document.getElementById('resEnquiryCode').textContent = data.enquiry_code;
+          document.getElementById('waLink').href = `https://wa.me/917339284010?text=Hi%20Courtallam%20Holidays,%20I%20submitted%20Custom%20Trip%20Enquiry%20${data.enquiry_code}`;
+          lucide.createIcons();
+        } else {
+          alert(data.message || 'Error submitting trip enquiry.');
+        }
+      } catch (err) {
+        alert('Connection failed. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Custom Trip";
+      }
+    }
+  </script>
+</body>
+</html>

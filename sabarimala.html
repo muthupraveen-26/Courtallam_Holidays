@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabarimala Yatra & Pilgrimage Packages | Courtallam Holidays</title>
+  <meta name="description" content="Book Sabarimala pilgrim transportation, stay packages, and temple circuit tours with Courtallam Holidays. Hassle-free travel from Tenkasi & Rajapalayam.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/main.css?v=34">
+  <link rel="stylesheet" href="css/nav.css?v=36">
+  <link rel="stylesheet" href="css/components.css?v=34">
+  <style>
+    .advisory-box {
+      background: #fff8e6;
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      margin-top: 1.5rem;
+      color: #665000;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .service-card-pilgrim {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .service-card-pilgrim:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(26,127,90,0.15);
+      border-color: var(--primary);
+    }
+    .card-icon-badge {
+      width: 56px;
+      height: 56px;
+      background: var(--bg);
+      color: var(--primary);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .temple-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .temple-tag {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+    }
+    .temple-tag.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .form-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      max-width: 850px;
+      margin: 3rem auto 0;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div style="display:flex;align-items:center;">
+          <img src="images/logo.png" alt="Logo" style="height:52px;margin-right:10px;">
+          <div style="display:inline-flex;flex-direction:column;line-height:1;">
+            <span style="font-size:1.35rem;font-weight:700;color:inherit;white-space:nowrap;">Courtallam Holidays</span>
+            <span style="font-size:0.68rem;font-weight:600;letter-spacing:2.5px;color:var(--accent);margin-top:2px;white-space:nowrap;">BY TOURVER</span>
+          </div>
+        </div>
+      </a>
+      <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="transport.html" class="nav-link">Transportation</a>
+        <a href="packages.html" class="nav-link">Holiday Packages</a>
+        <a href="sabarimala.html" class="nav-link active">Sabarimala</a>
+        <a href="custom-trip.html" class="nav-link">Custom Trip</a>
+        <a href="booking-status.html" class="nav-link">Booking Status</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner Carousel -->
+  <style>
+    .sab-hero { position: relative; height: 80vh; min-height: 550px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #0b2216; color: white; text-align: center; }
+    .sab-carousel-track { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    .sab-carousel-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s ease-in-out; width: 100%; height: 100%; }
+    .sab-carousel-slide.active { opacity: 1; }
+    .sab-carousel-slide img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+    .sab-hero-content { position: relative; z-index: 2; padding: 3.5rem 1.5rem; max-width: 850px; margin: 0 auto; }
+    
+    .glimpse-viewport { width: 100%; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; cursor: grab; user-select: none; scroll-behavior: auto !important; }
+    .glimpse-viewport:active { cursor: grabbing; }
+    .glimpse-viewport::-webkit-scrollbar { display: none; }
+    .glimpse-track { display: flex; gap: 1.5rem; width: max-content; will-change: transform; }
+    .glimpse-card { width: 320px; height: 420px; border-radius: var(--radius-md); overflow: hidden; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.1); flex-shrink: 0; cursor: pointer; }
+    .glimpse-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .glimpse-card:hover img { transform: scale(1.08); }
+    .glimpse-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; color: #fff; text-align: left; }
+    .glimpse-overlay h3 { color: #fff; font-size: 1.3rem; margin-bottom: 0.4rem; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+    .glimpse-overlay p { color: rgba(255,255,255,0.85); font-size: 0.9rem; margin: 0; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+  </style>
+
+  <header class="sab-hero">
+    <div class="sab-carousel-track" id="sabarimala-hero-carousel">
+      <div class="sab-carousel-slide active"><img src="images/gallery_1.png" alt="Sabarimala Hero Banner"></div>
+    </div>
+    <div class="sab-hero-content fade-in">
+      <span style="background: rgba(255,255,255,0.18); backdrop-filter: blur(8px); padding: 0.4rem 1.25rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #ffd700; border: 1px solid rgba(255,215,0,0.35); display: inline-block; margin-bottom: 1.25rem;">
+        <i data-lucide="sun" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"></i> Swamy Saranam
+      </span>
+      <h1 style="color: #ffffff !important; font-size: 3.2rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 0 4px 16px rgba(0,0,0,0.7); line-height: 1.15;">Sabarimala Yatra & Pilgrimage Services</h1>
+      <p style="max-width: 680px; margin: 0 auto 2rem; color: rgba(255,255,255,0.92) !important; font-size: 1.15rem; text-shadow: 0 2px 8px rgba(0,0,0,0.7);">
+        Reliable transportation, clean group accommodation, and organized temple circuit travel for Ayyappa Swamy devotees from Tenkasi.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="#enquirySection" class="btn btn-primary" style="padding: 0.85rem 1.8rem; font-size: 1rem; background: var(--accent); color: #1c2826; font-weight: 700; border-radius: 30px;"><i data-lucide="file-text" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;"></i> Send Yatra Enquiry</a>
+        <a href="https://wa.me/917339284010?text=Hi%20Courtallam%20Holidays,%20I%20have%20an%20enquiry%20regarding%20Sabarimala%20Yatra" target="_blank" class="btn btn-outline" style="padding: 0.85rem 1.8rem; font-size: 1rem; color: white; border-color: rgba(255,255,255,0.6); border-radius: 30px;"><i data-lucide="message-square" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;"></i> WhatsApp Coordinator</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services & Form Section -->
+  <section class="section section-light">
+    <div class="container">
+
+      <div class="advisory-box" style="max-width: 900px; margin: 0 auto 2rem;">
+        <strong><i data-lucide="alert-circle" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;"></i> Important Pilgrimage Advisory:</strong> <span id="advisoryBoxText">Vehicles are operated strictly in accordance with Kerala Forest Dept, Travancore Devaswom Board, & Traffic restrictions. Access granted up to Nilakkal/Pamba as permitted by authorities.</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <div class="service-card-pilgrim">
+          <div class="card-icon-badge"><i data-lucide="car" style="width:28px;height:28px;"></i></div>
+          <h3 id="card1Title" style="color:var(--primary-dark); font-size:1.3rem; margin-bottom:0.75rem;">Sabarimala Transport</h3>
+          <p id="card1Desc" style="color:var(--text-light); flex:1; font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">Dedicated 5-Seater, 7-Seater, or Tempo Travellers for group pilgrimage directly from Tenkasi.</p>
+          <button onclick="scrollToEnquiry('Transport Only')" class="btn btn-primary" style="width:100%;">Request Vehicle</button>
+        </div>
+
+        <div class="service-card-pilgrim">
+          <div class="card-icon-badge"><i data-lucide="bed-double" style="width:28px;height:28px;"></i></div>
+          <h3 id="card2Title" style="color:var(--primary-dark); font-size:1.3rem; margin-bottom:0.75rem;">Stay + Transport Package</h3>
+          <p id="card2Desc" style="color:var(--text-light); flex:1; font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">Complete yatra package including clean family/group room stay near Tenkasi prior to or after Sannidhanam darshan.</p>
+          <button onclick="scrollToEnquiry('Stay + Transport')" class="btn btn-primary" style="width:100%;">Request Package</button>
+        </div>
+
+        <div class="service-card-pilgrim">
+          <div class="card-icon-badge"><i data-lucide="map-pin" style="width:28px;height:28px;"></i></div>
+          <h3 id="card3Title" style="color:var(--primary-dark); font-size:1.3rem; margin-bottom:0.75rem;">Famous Temple Circuits</h3>
+          <p id="card3Desc" style="color:var(--text-light); flex:1; font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">Combine Sabarimala Yatra with sacred visits to Aryankavu, Achankovil, Kulathupuzha, Pandalam & Erumeli temples.</p>
+          <button onclick="scrollToEnquiry('Temple Circuit')" class="btn btn-primary" style="width:100%;">Request Circuit</button>
+        </div>
+      </div>
+
+      <!-- Enquiry Form -->
+      <div class="form-card" id="enquirySection">
+        <h2 id="formTitle" style="text-align: center; color: var(--primary-dark); margin-top: 0; margin-bottom:0.5rem;">Sabarimala Yatra Enquiry</h2>
+        <p id="formSubtitle" style="text-align: center; color: var(--text-light); font-size: 0.95rem; margin-bottom: 2rem;">Fill in your travel details and our pilgrim travel coordinator will provide a quotation instantly.</p>
+
+        <form id="sabarimalaForm" onsubmit="submitSabarimalaEnquiry(event)">
+          <div class="grid grid-cols-2 gap-2" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Your Full Name *</label>
+              <input type="text" id="custName" class="form-control" placeholder="e.g. Senthil Kumar" required>
+            </div>
+
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Mobile Number *</label>
+              <input type="tel" id="custPhone" class="form-control" placeholder="e.g. 9876543210" required>
+            </div>
+
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Trip Type *</label>
+              <select id="tripType" class="form-control" onchange="toggleTripTypeFields()" required>
+                <option value="Pickup & Drop" selected>Pickup & Drop</option>
+                <option value="Drop Only">Drop Only</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Number of Persons (Pilgrims) *</label>
+              <input type="number" id="numPilgrims" class="form-control" min="1" value="4" required>
+            </div>
+
+            <div class="form-group">
+              <label id="travelDateLabel" style="font-weight:600; margin-bottom:0.4rem; display:block;">Start Date / Travel Date *</label>
+              <input type="date" id="travelDate" class="form-control" onchange="onStartDateChange()" required>
+            </div>
+
+            <div class="form-group" id="numDaysGroup">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Number of Days *</label>
+              <input type="number" id="numDays" class="form-control" min="1" value="2" oninput="onNumDaysOrReturnChange('days')" required>
+            </div>
+
+            <div class="form-group" id="returnDateGroup">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Return Date *</label>
+              <input type="date" id="returnDate" class="form-control" onchange="onNumDaysOrReturnChange('date')" required>
+            </div>
+
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Pickup Location *</label>
+              <select id="pickupLoc" class="form-control">
+                <option value="Tenkasi Junction">Tenkasi Junction / Railway Stn</option>
+                <option value="Rajapalayam">Rajapalayam</option>
+                <option value="Tirunelveli">Tirunelveli</option>
+                <option value="Other">Other Location</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Vehicle Preference *</label>
+              <select id="vehiclePref" class="form-control">
+                <option value="7 Seater">7 Seater</option>
+                <option value="5 Seater Car">5 Seater Sedan/Car</option>
+                <option value="12 Seater Tempo Traveller">12 Seater Tempo Traveller</option>
+                <option value="Auto / Small Vehicle">Auto (Local short trips)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Accommodation Requirement</label>
+              <select id="accReq" class="form-control">
+                <option value="None">Transport Only (No Room Needed)</option>
+                <option value="1 Night Stay near Tenkasi">1 Night Stay near Tenkasi</option>
+                <option value="2 Nights Stay">2 Nights Family/Group Stay</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 1.25rem;">
+            <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Select Preferred Temple Stops</label>
+            <div class="temple-tags" id="templeTagsContainer">
+              <div class="temple-tag" onclick="toggleTemple(this, 'Aryankavu')">Aryankavu Ayyappan</div>
+              <div class="temple-tag" onclick="toggleTemple(this, 'Achankovil')">Achankovil Sastha</div>
+              <div class="temple-tag" onclick="toggleTemple(this, 'Kulathupuzha')">Kulathupuzha Balamurugan</div>
+              <div class="temple-tag" onclick="toggleTemple(this, 'Pandalam')">Pandalam Palace</div>
+              <div class="temple-tag" onclick="toggleTemple(this, 'Erumeli')">Erumeli Vavar/Sastha</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:1rem; font-size:1.05rem; margin-top:1.5rem;">Submit Sabarimala Enquiry</button>
+        </form>
+        <div id="enquirySuccessMsg" style="display:none; text-align:center; padding:1.5rem; background:#eef7f3; color:var(--primary-dark); border-radius:var(--radius-md); margin-top:1.5rem; border:1px solid #c2ded5;"></div>
+      </div>
+    </div>
+  <!-- Sabarimala Pilgrimage Glimpses Section -->
+  <section class="section section-light" id="sabarimala-glimpses-section" style="padding: 4rem 0; overflow: hidden; border-top: 1px solid var(--border);">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <span style="color: var(--primary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 0.3rem;">Sacred Views & Memories</span>
+        <h2 style="color: var(--primary-dark); font-size: 2rem; margin: 0;">Sabarimala Pilgrimage Glimpses</h2>
+        <p style="color: var(--text-light); font-size: 0.95rem; margin-top: 0.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">Sacred temple circuits, yatra vehicles, and serene stops along the holy route.</p>
+      </div>
+
+      <div class="glimpse-viewport">
+        <div class="glimpse-track" id="sab-glimpse-track">
+          <!-- Loaded dynamically from /api/glimpses?target=sabarimala -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container grid grid-cols-3">
+      <div>
+        <a href="index.html" class="nav-brand mb-2" style="padding: 0;">
+          <div style="display: flex; align-items: center;"><img src="images/logo.png" alt="Logo"
+              style="height: 80px; margin-right: 12px; margin-top: -10px; margin-bottom: -10px;">
+            <div style="display: inline-flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.5rem; font-weight: 700; color: inherit; white-space: nowrap;">Courtallam Holidays</span><span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; color: var(--accent); margin-top: 2px; white-space: nowrap;">BY TOURVER</span>
+            </div>
+          </div>
+        </a>
+        <p style="color: var(--text-light); max-width: 300px;">Your trusted partner for memorable stays and experiences in the Spa of South India.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="packages.html">Travel Packages</a>
+          <a href="rooms.html">Rooms & Stays</a>
+          <a href="transport.html">Transport</a>
+          <a href="sabarimala.html">Sabarimala</a>
+          <a href="custom-trip.html">Custom Trip</a>
+          <a href="booking-status.html">Booking Status</a>
+          <a href="about.html">About Us</a>
+        </div>
+      </div>
+      <div>
+        <h3>Contact Info</h3>
+        <div class="footer-links" style="gap: var(--spacing-md);">
+          <div style="display: flex; gap: 10px; color: var(--text-light);" class="contact-phone-text">
+            <i data-lucide="phone"></i> +91 73392 84010
+          </div>
+          <div style="display: flex; gap: 10px; color: var(--text-light);" class="contact-email-text">
+            <i data-lucide="mail"></i> bookings@courtallamseasons.com
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom"
+      style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>&copy; 2026 Courtallam Holidays by Tourver. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const esc = s => typeof s === 'string' 
+      ? s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;') 
+      : (s == null ? '' : s);
+    lucide.createIcons();
+
+    // Mobile nav toggle
+    const toggle = document.querySelector('.mobile-toggle');
+    const links = document.querySelector('.nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', () => {
+        links.classList.toggle('active');
+      });
+    }
+
+    const selectedTemples = new Set();
+    let selectedService = "Sabarimala Pilgrimage";
+
+    async function loadSabarimalaConfig() {
+      try {
+        const res = await fetch('/api/settings?t=' + Date.now());
+        const settings = await res.json();
+        if (!settings || !settings.sabarimala_config) return;
+        const cfg = JSON.parse(settings.sabarimala_config);
+
+        if (cfg.advisory_note && document.getElementById('advisoryBoxText')) {
+          document.getElementById('advisoryBoxText').textContent = cfg.advisory_note;
+        }
+        if (cfg.card_transport_title && document.getElementById('card1Title')) {
+          document.getElementById('card1Title').textContent = cfg.card_transport_title;
+        }
+        if (cfg.card_transport_desc && document.getElementById('card1Desc')) {
+          let desc = cfg.card_transport_desc
+            .replace(/directly from Courtallam, Tenkasi, or Madurai/gi, 'directly from Tenkasi')
+            .replace(/Courtallam,?\s*/gi, '')
+            .replace(/,?\s*or Madurai/gi, '')
+            .replace(/Madurai,?\s*/gi, '');
+          document.getElementById('card1Desc').textContent = desc;
+        }
+        if (cfg.card_stay_title && document.getElementById('card2Title')) {
+          document.getElementById('card2Title').textContent = cfg.card_stay_title;
+        }
+        if (cfg.card_stay_desc && document.getElementById('card2Desc')) {
+          document.getElementById('card2Desc').textContent = cfg.card_stay_desc;
+        }
+        if (cfg.card_circuit_title && document.getElementById('card3Title')) {
+          document.getElementById('card3Title').textContent = cfg.card_circuit_title;
+        }
+        if (cfg.card_circuit_desc && document.getElementById('card3Desc')) {
+          document.getElementById('card3Desc').textContent = cfg.card_circuit_desc;
+        }
+        if (cfg.form_title && document.getElementById('formTitle')) {
+          document.getElementById('formTitle').textContent = cfg.form_title;
+        }
+        if (cfg.form_subtitle && document.getElementById('formSubtitle')) {
+          document.getElementById('formSubtitle').textContent = cfg.form_subtitle;
+        }
+
+        if (Array.isArray(cfg.pickup_locations) && cfg.pickup_locations.length > 0) {
+          const pSel = document.getElementById('pickupLoc');
+          if (pSel) {
+            pSel.innerHTML = cfg.pickup_locations.map(loc => `<option value="${loc}">${loc}</option>`).join('');
+          }
+        }
+
+        if (Array.isArray(cfg.vehicle_options) && cfg.vehicle_options.length > 0) {
+          const vSel = document.getElementById('vehiclePref');
+          if (vSel) {
+            vSel.innerHTML = cfg.vehicle_options.map(v => `<option value="${v}">${v}</option>`).join('');
+          }
+        }
+
+        if (Array.isArray(cfg.temple_stops) && cfg.temple_stops.length > 0) {
+          const tCont = document.getElementById('templeTagsContainer');
+          if (tCont) {
+            tCont.innerHTML = cfg.temple_stops.map(t => `<div class="temple-tag" onclick="toggleTemple(this, '${t.replace(/'/g, "\\'")}')">${t}</div>`).join('');
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load Sabarimala dynamic config:', err);
+      }
+    }
+
+    async function loadSabarimalaBannersAndGlimpses() {
+      // Load Sabarimala Hero Banners
+      try {
+        const bRes = await fetch('/api/banners?target=sabarimala&t=' + Date.now());
+        const banners = await bRes.json();
+        const bTrack = document.getElementById('sabarimala-hero-carousel');
+        if (bTrack && Array.isArray(banners) && banners.length > 0) {
+          bTrack.innerHTML = banners.map((b, i) => `
+            <div class="sab-carousel-slide ${i === 0 ? 'active' : ''}">
+              <img src="${b.image_url}" alt="Sabarimala Hero Banner">
+            </div>
+          `).join('');
+
+          if (banners.length > 1) {
+            let cur = 0;
+            setInterval(() => {
+              const slides = bTrack.querySelectorAll('.sab-carousel-slide');
+              if (slides.length < 2) return;
+              slides[cur].classList.remove('active');
+              cur = (cur + 1) % slides.length;
+              slides[cur].classList.add('active');
+            }, 3500);
+          }
+        }
+      } catch(e) { console.error('Failed to load Sabarimala banners:', e); }
+
+      // Load Sabarimala Glimpses
+      try {
+        const gRes = await fetch('/api/glimpses?target=sabarimala&t=' + Date.now());
+        const glimpses = await gRes.json();
+        const gTrack = document.getElementById('sab-glimpse-track');
+        if (gTrack) {
+          if (Array.isArray(glimpses) && glimpses.length > 0) {
+            gTrack.innerHTML = glimpses.map(g => `
+              <div class="glimpse-card">
+                <img src="${g.image_url}" alt="${esc(g.title || 'Sabarimala Glimpse')}">
+                <div class="glimpse-overlay">
+                  <h3>${esc(g.title || 'Sacred Pilgrimage')}</h3>
+                  <p>${esc(g.description || '')}</p>
+                </div>
+              </div>
+            `).join('');
+          } else {
+            // Default Sabarimala Glimpses fallback
+            gTrack.innerHTML = `
+              <div class="glimpse-card"><img src="images/gallery_1.png" alt="Sabarimala Route"><div class="glimpse-overlay"><h3>Holy Sannidhanam Route</h3><p>Sacred journey through Kerala Forest & Devaswom stops.</p></div></div>
+              <div class="glimpse-card"><img src="images/gallery_2.png" alt="Aryankavu Sastha"><div class="glimpse-overlay"><h3>Aryankavu Sastha Temple</h3><p>Traditional temple circuit stop en route to Sabarimala.</p></div></div>
+              <div class="glimpse-card"><img src="images/gallery_3.png" alt="Pilgrim Cabs"><div class="glimpse-overlay"><h3>Comfortable Cabs</h3><p>Spacious 7-Seaters & Tempo Travellers for groups.</p></div></div>
+            `;
+          }
+
+          // Clone cards 3x (4 total sets) for seamless infinite running loop
+          const origCards = Array.from(gTrack.children);
+          for (let i = 0; i < 3; i++) {
+            origCards.forEach(card => gTrack.appendChild(card.cloneNode(true)));
+          }
+
+          const glimpseViewport = document.querySelector('.glimpse-viewport');
+          if (glimpseViewport) {
+            setupHybridSlider(glimpseViewport, gTrack, 1.4, 4);
+          }
+        }
+      } catch(e) { console.error('Failed to load Sabarimala glimpses:', e); }
+    }
+
+    function setupHybridSlider(viewportEl, trackEl, speed, totalSets) {
+      if (!viewportEl || !trackEl) return;
+      totalSets = totalSets || 4;
+
+      let autoScrollActive = true;
+      let exactScroll = 0;
+      let hasInit = false;
+      let isProgrammaticScroll = false;
+      let isDragging = false;
+
+      function getSetWidth() {
+        return trackEl.scrollWidth / totalSets;
+      }
+
+      function loop() {
+        const setW = getSetWidth();
+        if (setW > 0) {
+          if (!hasInit) {
+            viewportEl.scrollLeft = setW;
+            exactScroll = setW;
+            hasInit = true;
+          }
+
+          if (autoScrollActive && !isDragging) {
+            exactScroll += speed;
+            isProgrammaticScroll = true;
+            viewportEl.scrollLeft = Math.round(exactScroll);
+          } else {
+            exactScroll = viewportEl.scrollLeft;
+          }
+
+          const current = viewportEl.scrollLeft;
+          if (current >= setW * (totalSets - 1)) {
+            isProgrammaticScroll = true;
+            viewportEl.scrollLeft = current - setW;
+            exactScroll = viewportEl.scrollLeft;
+          } else if (current <= setW * 0.5) {
+            isProgrammaticScroll = true;
+            viewportEl.scrollLeft = current + setW;
+            exactScroll = viewportEl.scrollLeft;
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+
+      let resumeTimeout;
+      
+      function pauseAutoScroll() {
+        autoScrollActive = false;
+        clearTimeout(resumeTimeout);
+      }
+      
+      function resumeAutoScrollDelay() {
+        clearTimeout(resumeTimeout);
+        resumeTimeout = setTimeout(() => {
+          autoScrollActive = true;
+        }, 150); 
+      }
+
+      viewportEl.addEventListener('mouseenter', pauseAutoScroll);
+      viewportEl.addEventListener('mouseleave', resumeAutoScrollDelay);
+      viewportEl.addEventListener('touchstart', pauseAutoScroll, { passive: true });
+      viewportEl.addEventListener('touchend', resumeAutoScrollDelay, { passive: true });
+      viewportEl.addEventListener('touchcancel', resumeAutoScrollDelay, { passive: true });
+
+      viewportEl.addEventListener('scroll', () => {
+        if (!isProgrammaticScroll) {
+          pauseAutoScroll();
+          resumeAutoScrollDelay();
+        }
+        isProgrammaticScroll = false;
+      });
+
+      let startX;
+      let scrollLeft;
+
+      viewportEl.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        viewportEl.style.cursor = 'grabbing';
+        startX = e.pageX - viewportEl.offsetLeft;
+        scrollLeft = viewportEl.scrollLeft;
+        pauseAutoScroll();
+      });
+      
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          viewportEl.style.cursor = 'grab';
+          resumeAutoScrollDelay();
+        }
+      });
+      
+      viewportEl.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - viewportEl.offsetLeft;
+        const walk = (x - startX);
+        isProgrammaticScroll = true;
+        viewportEl.scrollLeft = scrollLeft - walk;
+        exactScroll = viewportEl.scrollLeft;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      document.querySelectorAll('input[type="date"]').forEach(input => {
+        input.setAttribute('min', today);
+      });
+      toggleTripTypeFields();
+      loadSabarimalaConfig();
+      loadSabarimalaBannersAndGlimpses();
+    });
+
+    function toggleTripTypeFields() {
+      const tripType = document.getElementById('tripType').value;
+      const numDaysGrp = document.getElementById('numDaysGroup');
+      const returnDateGrp = document.getElementById('returnDateGroup');
+      const numDaysInput = document.getElementById('numDays');
+      const returnDateInput = document.getElementById('returnDate');
+      const travelDateLbl = document.getElementById('travelDateLabel');
+
+      if (tripType === 'Drop Only') {
+        numDaysGrp.style.display = 'none';
+        returnDateGrp.style.display = 'none';
+        numDaysInput.required = false;
+        returnDateInput.required = false;
+        if (travelDateLbl) travelDateLbl.textContent = 'Travel Date (Drop Date) *';
+      } else {
+        numDaysGrp.style.display = 'block';
+        returnDateGrp.style.display = 'block';
+        numDaysInput.required = true;
+        returnDateInput.required = true;
+        if (travelDateLbl) travelDateLbl.textContent = 'Start Date / Travel Date *';
+      }
+    }
+
+    function onStartDateChange() {
+      const travelDateInput = document.getElementById('travelDate');
+      const returnDateInput = document.getElementById('returnDate');
+      if (travelDateInput.value) {
+        returnDateInput.setAttribute('min', travelDateInput.value);
+        if (returnDateInput.value && returnDateInput.value < travelDateInput.value) {
+          returnDateInput.value = travelDateInput.value;
+        }
+        onNumDaysOrReturnChange('days');
+      }
+    }
+
+    function onNumDaysOrReturnChange(trigger) {
+      const travelDateVal = document.getElementById('travelDate').value;
+      const numDaysInput = document.getElementById('numDays');
+      const returnDateInput = document.getElementById('returnDate');
+
+      if (!travelDateVal) return;
+
+      if (trigger === 'days') {
+        const d = parseInt(numDaysInput.value);
+        if (!isNaN(d) && d > 0) {
+          const dt = new Date(travelDateVal);
+          dt.setDate(dt.getDate() + (d - 1));
+          returnDateInput.value = dt.toISOString().split('T')[0];
+        }
+      } else if (trigger === 'date') {
+        if (returnDateInput.value) {
+          const start = new Date(travelDateVal);
+          const end = new Date(returnDateInput.value);
+          const diffDays = Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1;
+          if (diffDays > 0) {
+            numDaysInput.value = diffDays;
+          }
+        }
+      }
+    }
+
+    function toggleTemple(el, name) {
+      if (selectedTemples.has(name)) {
+        selectedTemples.delete(name);
+        el.classList.remove('selected');
+      } else {
+        selectedTemples.add(name);
+        el.classList.add('selected');
+      }
+    }
+
+    function scrollToEnquiry(serviceType) {
+      selectedService = "Sabarimala - " + serviceType;
+      document.getElementById('enquirySection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function submitSabarimalaEnquiry(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const tripTypeVal = document.getElementById('tripType').value;
+      const isPickupDrop = tripTypeVal === 'Pickup & Drop';
+
+      const payload = {
+        name: document.getElementById('custName').value,
+        phone: document.getElementById('custPhone').value,
+        service_type: selectedService,
+        travel_date: document.getElementById('travelDate').value,
+        passengers: document.getElementById('numPilgrims').value,
+        requirements: {
+          trip_type: tripTypeVal,
+          ...(isPickupDrop ? {
+            num_days: document.getElementById('numDays').value,
+            return_date: document.getElementById('returnDate').value
+          } : {}),
+          pickup_location: document.getElementById('pickupLoc').value,
+          vehicle_preference: document.getElementById('vehiclePref').value,
+          temple_stops: Array.from(selectedTemples),
+          accommodation: document.getElementById('accReq').value,
+          notes: document.getElementById('notes')?.value || ''
+        }
+      };
+
+      try {
+        const res = await fetch('/api/enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          const msg = document.getElementById('enquirySuccessMsg');
+          msg.style.display = 'block';
+          msg.innerHTML = `
+            <h3 style="margin-top:0; color:var(--primary-dark);">Enquiry Received!</h3>
+            <p>Your Enquiry ID: <strong style="color:var(--primary);">${data.enquiry_code}</strong></p>
+            <p>Our travel coordinator will contact you shortly.</p>
+            <a href="https://wa.me/917339284010?text=Hi%20Courtallam%20Holidays,%20I%20submitted%20Sabarimala%20Enquiry%20${data.enquiry_code}" target="_blank" style="display:inline-block; background:#25D366; color:white; padding:10px 20px; border-radius:6px; text-decoration:none; margin-top:10px; font-weight:600;"><i data-lucide="message-square" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;"></i> Continue on WhatsApp</a>
+          `;
+          lucide.createIcons();
+          document.getElementById('sabarimalaForm').reset();
+        } else {
+          alert(data.message || 'Error submitting enquiry.');
+        }
+      } catch (err) {
+        alert('Connection error. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Sabarimala Enquiry";
+      }
+    }
+  </script>
+</body>
+</html>

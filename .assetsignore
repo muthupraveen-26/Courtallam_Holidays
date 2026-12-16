@@ -1,0 +1,62 @@
+# Node & dependencies
+node_modules/
+package-lock.json
+package.json
+
+# Backend scripts and helpers
+functions/
+server.py
+requirements.txt
+*.pyc
+__pycache__/
+.venv/
+venv/
+
+# Secrets & Config
+wrangler.toml
+.dev.vars*
+.env*
+
+# Databases, logs & data
+data/
+uploads/
+scratch/
+*.sql
+*.log
+
+# Backups & Temp files
+*.backup*
+*.backup
+*.backup_revert
+*.backup_whatsapp
+*.original
+*.recovered
+*.step*
+*.reconstructed
+_dist/
+
+# Dev/utility scripts
+*.cjs
+*.py
+*.txt
+*.md
+
+# Test & utility files
+test*.html
+test*.js
+test*.cjs
+old_*.html
+
+# Version Control & IDE
+.gitignore
+.git/
+.vscode/
+.idea/
+.wrangler/
+
+# Temporary JSON data files
+temp_*.json
+r2_url_map.json
+test_bookings.json
+match.txt
+reconstructed.html

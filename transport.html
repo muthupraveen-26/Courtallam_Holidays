@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courtallam Transport Services | Cabs & Autos | Courtallam Holidays</title>
+  <meta name="description" content="Reliable Courtallam transport services. Hire local cabs, autos, and vans for sightseeing and safe travel around Courtallam's waterfalls.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/nav.css?v=36">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 1000; padding: 1rem; }
+    .modal.active { display: flex; }
+    .modal-content { background: #fff; padding: 2.5rem 2rem; border-radius: var(--radius-lg); width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: var(--shadow-lg); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .close-modal { background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--text-light); display: flex; align-items: center; justify-content: center; }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div style="display: flex; align-items: center;"><img src="images/logo.png" alt="Logo" style="height: 52px; margin-right: 10px;"><div style="display: inline-flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.35rem; font-weight: 700; color: inherit; white-space: nowrap;">Courtallam Holidays</span><span style="font-size: 0.68rem; font-weight: 600; letter-spacing: 2.5px; color: var(--accent); margin-top: 2px; white-space: nowrap;">BY TOURVER</span></div></div>
+      </a>
+      <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="transport.html" class="nav-link active">Transportation</a>
+        <a href="packages.html" class="nav-link">Holiday Packages</a>
+        <a href="sabarimala.html" class="nav-link">Sabarimala</a>
+        <a href="custom-trip.html" class="nav-link">Custom Trip</a>
+        <a href="booking-status.html" class="nav-link">Booking Status</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="section section-dark text-center" style="padding: var(--spacing-2xl) 0;">
+    <div class="container fade-in">
+      <h1>Courtallam Transport Services</h1>
+      <p style="max-width: 600px; margin: 0 auto;">Reliable autos and comfortable cabs for your local sightseeing in Courtallam.</p>
+    </div>
+  </header>
+
+  <!-- Content Section -->
+  <section class="section section-light">
+    <div class="container">
+      <!-- Filters -->
+      <div class="tabs-nav fade-in">
+        <button class="tab-btn active" data-target="all">All Vehicles</button>
+        <button class="tab-btn" data-target="auto">Auto Rickshaws</button>
+        <button class="tab-btn" data-target="cab">Cabs &amp; SUVs</button>
+      </div>
+      <!-- Transport Grid -->
+      <div class="grid grid-cols-3" id="transport-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Modal Removed (now uses transport-detail.html) -->
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p style="color: var(--text-light);">&copy; 2026 Courtallam Holidays by Tourver. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/prices.js?v=34"></script>
+  <script src="js/data.js?v=34"></script>
+  <script src="js/main.js?v=34"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const container = document.getElementById('transport-container');
+      const tabs = document.querySelectorAll('.tab-btn');
+
+      async function renderTransport(filter = 'all') {
+        container.innerHTML = '<p>Loading transport options...</p>';
+        try {
+          const response = await fetch('/api/transport?t=' + Date.now());
+          const dbTransport = await response.json();
+          const transport = dbTransport.length > 0 ? dbTransport : appData.transport;
+          container.innerHTML = '';
+          const filtered = filter === 'all' ? transport : transport.filter(t => t.category === filter);
+          if (filtered.length === 0) { container.innerHTML = '<p>No transport options found.</p>'; return; }
+          container.innerHTML = filtered.map(createTransportCard).join('');
+          lucide.createIcons();
+          const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); } });
+          });
+          document.querySelectorAll('#transport-container .fade-in').forEach(el => observer.observe(el));
+        } catch (error) {
+          console.error('Fetch failed, using static data', error);
+          const transport = appData.transport;
+          const filtered = filter === 'all' ? transport : transport.filter(t => t.category === filter);
+          container.innerHTML = filtered.map(createTransportCard).join('');
+        }
+      }
+
+      renderTransport();
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', (e) => {
+          tabs.forEach(t => t.classList.remove('active'));
+          e.target.classList.add('active');
+          renderTransport(e.target.dataset.target);
+        });
+      });
+
+    });
+  </script>
+
+<script>
+  // Real-time Analytics Tracker
+  window.addEventListener('load', () => {
+    fetch('/api/track-view', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: window.location.pathname })
+    }).catch(e => console.error('Analytics error:', e));
+  });
+</script>
+</body>
+</html>

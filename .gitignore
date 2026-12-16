@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.template
+*.key
+*.pem
+secrets.*
+
+# Build & Deployment Outputs
+dist/
+build/
+_deploy/
+_dist/
+.wrangler/
+coverage/
+
+# Local Databases & Logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini

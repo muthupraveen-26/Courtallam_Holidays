@@ -1,0 +1,23 @@
+name = "courtallam"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "."
+
+[vars]
+# Environment variables are set via Cloudflare Pages dashboard -> Settings -> Environment Variables
+# Do NOT put secrets here. Use the dashboard or wrangler secret put.
+# SUPABASE_URL = "https://your-project.supabase.co"
+# SUPABASE_SERVICE_KEY = "your-service-key"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "fc326f9857474f8ba7821ef8be655d54"
+
+[[d1_databases]]
+binding = "D1_DB"
+database_name = "courtallam-db"
+database_id = "816a76cf-866b-477b-949b-cbe5ba7fc62d"
+
+[[r2_buckets]]
+binding = "R2_MEDIA"
+bucket_name = "courtallam-media"

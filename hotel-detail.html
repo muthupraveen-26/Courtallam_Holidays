@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details | Courtallam Holidays by Tourver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/nav.css?v=36">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Category filter tabs */
+    .room-category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .room-cat-btn {
+      padding: 0.5rem 1.25rem;
+      border: 1.5px solid var(--border);
+      border-radius: 2rem;
+      background: var(--bg);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .room-cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .room-cat-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div style="display: flex; align-items: center;"><img src="images/logo.png" alt="Logo" style="height: 80px; margin-right: 12px; margin-top: -10px; margin-bottom: -10px;"><div style="display: inline-flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.5rem; font-weight: 700; color: inherit; white-space: nowrap;">Courtallam Holidays</span><span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; color: var(--accent); margin-top: 2px; white-space: nowrap;">BY TOURVER</span></div></div>
+      </a>
+      <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link active">Rooms</a>
+        <a href="transport.html" class="nav-link">Transportation</a>
+        <a href="packages.html" class="nav-link">Holiday Packages</a>
+        <a href="sabarimala.html" class="nav-link">Sabarimala</a>
+        <a href="custom-trip.html" class="nav-link">Custom Trip</a>
+        <a href="booking-status.html" class="nav-link">Booking Status</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section section-light" id="content-section" style="display: none;">
+    <div class="container">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="rooms.html" class="btn btn-outline"><i data-lucide="arrow-left"></i> Back to Hotels</a>
+      </div>
+
+      <!-- Hotel Premium Banner -->
+      <div id="hotel-premium-banner" style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 2.5rem; box-shadow: 0 8px 30px rgba(0,0,0,0.08); display: none;">
+        <div id="hotel-header-img-container" style="width: 100%; height: 250px; position: relative;"></div>
+        <div style="padding: 1.5rem; border-top: 4px solid var(--primary);">
+          <h1 id="hotel-title" style="margin: 0 0 0.5rem 0; font-size: 1.8rem; color: var(--primary-dark); font-family: var(--font-heading);"></h1>
+          <div id="hotel-location" style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-light); font-size: 1rem;"></div>
+        </div>
+      </div>
+
+      <!-- Sort + Count row -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+        <span id="room-count-label" style="color: var(--text-light); font-weight: 500; font-size: 0.9rem;"></span>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <label for="room-sort" style="font-weight: 500; color: var(--text-light); font-size: 0.9rem; white-space: nowrap;">Sort by:</label>
+          <select id="room-sort" style="padding: 0.4rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 0.9rem; cursor: pointer;">
+            <option value="default">Default</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="availability">Availability</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="room-category-tabs" id="room-cat-tabs">
+        <!-- Injected via JS -->
+      </div>
+
+      <div id="rooms-container" class="grid grid-cols-3">
+         <!-- Rooms injected here via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p style="color: var(--text-light);">&copy; 2026 Courtallam Holidays by Tourver. All rights reserved. </p>
+    </div>
+  </footer>
+
+  <script src="js/prices.js?v=43"></script>
+  <script src="js/data.js?v=43"></script>
+  <script src="js/main.js?v=43"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hotelId = urlParams.get('id');
+      
+      if(!hotelId) {
+          window.location.href = 'rooms.html';
+          return;
+      }
+      
+      const [hotelsRes, roomsRes] = await Promise.all([
+          fetch(`/api/hotels?t=${Date.now()}`),
+          fetch(`/api/rooms?t=${Date.now()}`)
+      ]);
+      const dbHotels = await hotelsRes.json();
+      const dbRooms = await roomsRes.json();
+      
+      const hotels = dbHotels.length > 0 ? dbHotels : appData.hotels || [];
+      const rooms = dbRooms.length > 0 ? dbRooms : appData.rooms || [];
+      window._allHotels = hotels;
+      window._allRooms = rooms;
+      
+      const hotel = hotels.find(h => h.id === hotelId);
+
+      if (hotel) {
+        document.getElementById('content-section').style.display = 'block';
+        document.getElementById('hotel-premium-banner').style.display = 'block';
+        document.getElementById('hotel-title').textContent = hotel.name;
+        document.getElementById('hotel-location').innerHTML = `<i data-lucide="map-pin" style="width: 18px; height: 18px;"></i> ${hotel.location || 'Courtallam'}`;
+        lucide.createIcons();
+
+        let hotelImages = [];
+        try { hotelImages = typeof hotel.images === 'string' ? JSON.parse(hotel.images) : hotel.images; } catch(e) {}
+        const headerContainer = document.getElementById('hotel-header-img-container');
+        
+        if (Array.isArray(hotelImages) && hotelImages.length > 1) {
+          const hotelImagesJson = JSON.stringify(hotelImages).replace(/"/g, '&quot;');
+          const slidesHTML = hotelImages.map((src, i) =>
+            `<div class="hc-header-slide" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:${i===0?1:0};transition:opacity 0.5s ease;z-index:${i===0?2:1};">` +
+              `<img src="${src}" alt="Hotel" style="width:100%;height:100%;object-fit:cover;cursor:zoom-in;" onclick="if(window.openImagePreview) window.openImagePreview(${hotelImagesJson}, ${i});">` +
+            `</div>`
+          ).join('');
+          
+          const dotsHTML = hotelImages.map((_, i) =>
+            `<button type="button" class="hc-header-dot" onclick="event.preventDefault(); hotelHeaderGoTo(${i})" style="width:${i===0?20:8}px;height:8px;border-radius:4px;border:none;background:${i===0?'#fff':'rgba(255,255,255,0.5)'};cursor:pointer;padding:0;transition:all 0.3s;flex-shrink:0;"></button>`
+          ).join('');
+
+          headerContainer.innerHTML = slidesHTML +
+            `<button type="button" onclick="event.preventDefault(); hotelHeaderSlide(-1)" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(0,0,0,0.5);border:none;border-radius:50%;width:36px;height:36px;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.3);"><i data-lucide="chevron-left"></i></button>` +
+            `<button type="button" onclick="event.preventDefault(); hotelHeaderSlide(1)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(0,0,0,0.5);border:none;border-radius:50%;width:36px;height:36px;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.3);"><i data-lucide="chevron-right"></i></button>` +
+            `<div style="position:absolute;bottom:15px;left:0;width:100%;display:flex;justify-content:center;gap:6px;z-index:10;">${dotsHTML}</div>` +
+            `<div class="hc-header-badge" style="position:absolute;top:12px;right:12px;z-index:10;background:rgba(0,0,0,0.6);color:#fff;font-size:0.8rem;font-weight:600;padding:4px 10px;border-radius:12px;letter-spacing:0.5px;">1/${hotelImages.length}</div>`;
+          
+          headerContainer.style.display = 'block';
+          
+          window._hcHeaderIndex = 0;
+          window._hcHeaderLength = hotelImages.length;
+          window.hotelHeaderGoTo = function(idx) {
+            const slides = headerContainer.querySelectorAll('.hc-header-slide');
+            const dots = headerContainer.querySelectorAll('.hc-header-dot');
+            const badge = headerContainer.querySelector('.hc-header-badge');
+            if(!slides.length) return;
+            const prev = window._hcHeaderIndex;
+            slides[prev].style.opacity = '0';
+            slides[prev].style.zIndex = '1';
+            if (dots[prev]) { dots[prev].style.width = '8px'; dots[prev].style.background = 'rgba(255,255,255,0.5)'; }
+            const cur = ((idx % window._hcHeaderLength) + window._hcHeaderLength) % window._hcHeaderLength;
+            window._hcHeaderIndex = cur;
+            slides[cur].style.opacity = '1';
+            slides[cur].style.zIndex = '2';
+            if (dots[cur]) { dots[cur].style.width = '20px'; dots[cur].style.background = '#fff'; }
+            if (badge) badge.textContent = `${cur + 1}/${window._hcHeaderLength}`;
+          };
+          window.hotelHeaderSlide = function(delta) {
+            window.hotelHeaderGoTo(window._hcHeaderIndex + delta);
+          };
+        } else if (Array.isArray(hotelImages) && hotelImages.length > 0 && hotelImages[0]) {
+          const hotelImagesJson = JSON.stringify(hotelImages).replace(/"/g, '&quot;');
+          headerContainer.innerHTML = `<img src="${hotelImages[0]}" alt="Hotel" style="width: 100%; height: 100%; object-fit: cover; cursor: zoom-in;" onclick="if(window.openImagePreview) window.openImagePreview(${hotelImagesJson}, 0);">`;
+        } else if (hotel.image) {
+          headerContainer.innerHTML = `<img src="${hotel.image}" alt="Hotel" style="width: 100%; height: 100%; object-fit: cover; cursor: zoom-in;" onclick="if(window.openImagePreview) window.openImagePreview('${hotel.image}', 0);">`;
+        }
+
+        // Rooms for this hotel
+        const hotelRooms = rooms.filter(r => r.hotel_id === hotel.id);
+
+        const roomsContainer = document.getElementById('rooms-container');
+        const catTabsContainer = document.getElementById('room-cat-tabs');
+        const roomCountLabel = document.getElementById('room-count-label');
+        const roomSortSelect = document.getElementById('room-sort');
+
+        function applyRoomSort(rooms, sortType) {
+          switch(sortType) {
+            case 'price_asc':
+              return [...rooms].sort((a, b) => (getCurrentPrice(a).price || 0) - (getCurrentPrice(b).price || 0));
+            case 'price_desc':
+              return [...rooms].sort((a, b) => (getCurrentPrice(b).price || 0) - (getCurrentPrice(a).price || 0));
+            case 'availability':
+              return [...rooms].sort((a, b) => {
+                if (a.available === b.available) return 0;
+                return a.available ? -1 : 1;
+              });
+            default:
+              return rooms;
+          }
+        }
+
+        let currentCategory = 'all';
+
+        function renderRoomsByCategory(category) {
+          currentCategory = category;
+          let filtered = category === 'all'
+            ? hotelRooms
+            : hotelRooms.filter(r => (r.category || '').toLowerCase() === category.toLowerCase());
+          
+          filtered = applyRoomSort(filtered, roomSortSelect.value);
+          roomCountLabel.textContent = `${filtered.length} Room Type${filtered.length !== 1 ? 's' : ''}`;
+
+          if (filtered.length === 0) {
+            roomsContainer.innerHTML = `<p style="grid-column: 1 / -1; color: var(--text-light); padding: 2rem 0;">No rooms in this category.</p>`;
+          } else {
+            try {
+              roomsContainer.innerHTML = filtered.map(r => createRoomCard(r)).join('');
+            } catch(e) {
+              roomsContainer.innerHTML = `<div style="grid-column: 1 / -1; background: #fee; padding: 1rem; color: #c00; border-radius: 8px; border: 1px solid #fcc;"><b>Error rendering rooms:</b><br>${e.message}</div>`;
+            }
+          }
+          lucide.createIcons();
+
+          setTimeout(() => {
+            const obs = new IntersectionObserver((entries, o) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('visible'); o.unobserve(entry.target); }
+              });
+            }, { threshold: 0.05 });
+            roomsContainer.querySelectorAll('.fade-in').forEach(el => {
+              obs.observe(el);
+              setTimeout(() => el.classList.add('visible'), 200);
+            });
+          }, 50);
+        }
+
+        roomSortSelect.addEventListener('change', () => renderRoomsByCategory(currentCategory));
+
+        if (hotelRooms.length > 0) {
+          // Build category tabs
+          const categories = ['all', ...new Set(
+            hotelRooms.map(r => r.category).filter(Boolean)
+          )];
+
+          const categoryLabels = {
+            all: 'All Rooms',
+            budget: 'Budget',
+            deluxe: 'Deluxe',
+            'super deluxe': 'Super Deluxe',
+            family: 'Family',
+            premium: 'Premium',
+            standard: 'Standard',
+            ac: 'AC',
+            'non-ac': 'Non-AC',
+            suite: 'Suite'
+          };
+
+          catTabsContainer.innerHTML = categories.map((cat, i) => {
+            const label = categoryLabels[cat.toLowerCase()] || (cat.charAt(0).toUpperCase() + cat.slice(1));
+            return `<button class="room-cat-btn${i === 0 ? ' active' : ''}" data-cat="${cat}">${label}</button>`;
+          }).join('');
+
+          catTabsContainer.querySelectorAll('.room-cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              catTabsContainer.querySelectorAll('.room-cat-btn').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              renderRoomsByCategory(btn.dataset.cat);
+            });
+          });
+
+          renderRoomsByCategory('all');
+        } else {
+          catTabsContainer.style.display = 'none';
+          roomCountLabel.textContent = '0 Room Types';
+          roomsContainer.innerHTML = `<p style="grid-column: 1 / -1; color: var(--text-light);">No rooms available in this hotel at the moment.</p>`;
+        }
+
+        lucide.createIcons();
+
+        // Reveal animations for non-room elements
+        setTimeout(() => {
+          const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.05 });
+          
+          document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+            setTimeout(() => el.classList.add('visible'), 300);
+          });
+        }, 50);
+      } else {
+        window.location.href = 'rooms.html';
+      }
+    });
+  </script>
+
+<script>
+  // Real-time Analytics Tracker
+  window.addEventListener('load', () => {
+    fetch('/api/track-view', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: window.location.pathname })
+    }).catch(e => console.error('Analytics error:', e));
+  });
+</script>
+
+<!-- Add to Cart Modal -->
+<div id="roomCartModal" class="modal" style="display: none; align-items: center; justify-content: center;">
+  <div class="modal-content" style="max-width: 450px; border-radius: var(--radius-lg); overflow: hidden;">
+    <div class="modal-header" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); padding: 1.5rem;">
+      <h2 style="color: white; font-size: 1.4rem; margin: 0; font-family: var(--font-heading);">Add to Cart</h2>
+      <button class="modal-close" style="color: white; opacity: 0.8;" onclick="closeRoomCartModal()"><i data-lucide="x"></i></button>
+    </div>
+    
+    <div class="modal-body" style="padding: 1.5rem; background: var(--bg-soft);">
+      <h3 id="rcm-room-name" style="font-size: 1.1rem; color: var(--primary-dark); margin-bottom: 1.5rem; font-weight: 700;">Room Name</h3>
+      
+      <div id="rcm-weekend-message" style="display:none; background: #e0f2fe; color: #0369a1; padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.85rem; border: 1px solid #bae6fd; font-weight: 500;">
+        <i data-lucide="info" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 4px;"></i> Weekend prices vary from the weekday prices
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.4rem; display: block;">Check-in</label>
+          <input type="date" id="rcm-checkin" class="form-control" style="background: white; border: 1px solid var(--border);" onchange="calcRoomCartTotal()">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.4rem; display: block;">Check-out</label>
+          <input type="date" id="rcm-checkout" class="form-control" style="background: white; border: 1px solid var(--border);" onchange="calcRoomCartTotal()">
+        </div>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.4rem; display: block;">Guests</label>
+          <input type="number" id="rcm-guests" min="1" max="10" value="2" class="form-control" style="background: white; border: 1px solid var(--border);" onchange="calcRoomCartTotal()">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.4rem; display: block;">No. of Rooms</label>
+          <input type="number" id="rcm-qty" min="1" max="10" value="1" class="form-control" style="background: white; border: 1px solid var(--border);" onchange="calcRoomCartTotal()">
+        </div>
+      </div>
+      
+      <div id="rcm-capacity-error" style="display:none; background: #fee2e2; color: #b91c1c; padding: 0.75rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.875rem; border: 1px solid #fca5a5;"></div>
+
+      <div style="background: white; padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-weight: 600; color: var(--text-light);">Total Price:</span>
+        <span id="rcm-total-price" style="font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); font-family: var(--font-heading);">&#8377;0</span>
+      </div>
+      
+      <button id="rcm-submit-btn" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem; border-radius: var(--radius-sm); display: flex; justify-content: center; align-items: center; gap: 0.5rem;" onclick="confirmRoomCartAdd()">
+        <i data-lucide="shopping-cart" style="width: 20px; height: 20px;"></i> Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  #roomCartModal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); z-index: 9999;
+    backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  #roomCartModal.active {
+    display: flex !important; opacity: 1; pointer-events: auto;
+  }
+  #roomCartModal .modal-content {
+    transform: translateY(20px); transition: transform 0.3s;
+    width: 90%;
+  }
+  #roomCartModal.active .modal-content {
+    transform: translateY(0);
+  }
+</style>
+
+</body>
+</html>

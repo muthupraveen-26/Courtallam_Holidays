@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transport Details | Courtallam Holidays by Tourver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/nav.css?v=36">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .package-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 768px) {
+      .package-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div style="display: flex; align-items: center;"><img src="images/logo.png" alt="Logo" style="height: 80px; margin-right: 12px; margin-top: -10px; margin-bottom: -10px;"><div style="display: inline-flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.5rem; font-weight: 700; color: inherit; white-space: nowrap;">Courtallam Holidays</span><span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; color: var(--accent); margin-top: 2px; white-space: nowrap;">BY TOURVER</span></div></div>
+      </a>
+      <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="transport.html" class="nav-link active">Transportation</a>
+        <a href="packages.html" class="nav-link">Holiday Packages</a>
+        <a href="sabarimala.html" class="nav-link">Sabarimala</a>
+        <a href="custom-trip.html" class="nav-link">Custom Trip</a>
+        <a href="booking-status.html" class="nav-link">Booking Status</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section section-light" id="content-section" style="display: none;">
+    <div class="container">
+      <a href="transport.html" class="btn btn-outline mb-4"><i data-lucide="arrow-left"></i> Back to Transport</a>
+      <div class="package-grid">
+        
+        <!-- Left Side: Details -->
+        <div>
+          <img id="pkg-img" src="" alt="Transport" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: 1.5rem;">
+          
+          <h1 id="pkg-title" style="margin: 0 0 1rem 0; font-size: 2rem;"></h1>
+          
+          <div style="display: flex; gap: 1.5rem; color: var(--text-light); margin-bottom: 1.5rem; flex-wrap: wrap;">
+            <div><i data-lucide="users" style="width: 18px; height: 18px; vertical-align: middle;"></i> Capacity: <span id="pkg-capacity" style="font-weight: 600; color: var(--text);"></span></div>
+          </div>
+          
+          <h3 class="mb-2">Trip Description</h3>
+          <p id="pkg-desc" style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;"></p>
+          <div id="inclusions-container" style="display: none;">
+            <h3 class="mt-4 mb-2">Inclusions</h3>
+            <ul id="item-inclusions" style="margin-bottom: 2rem;"></ul>
+          </div>
+          <div id="exclusions-container" style="display: none;">
+            <h3 class="mt-4 mb-2">Not Included</h3>
+            <ul id="item-exclusions" style="margin-bottom: 2rem;"></ul>
+          </div>
+          
+          <!-- Terms & Conditions / Trip Info -->
+          <h3 class="mb-2">Terms &amp; Travel Conditions</h3>
+          <div id="transport-terms-container" style="background: var(--bg-soft); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 0.95rem; line-height: 1.6; color: var(--text-light); margin-bottom: 2rem;">
+            Loading terms...
+          </div>
+        </div>
+
+        <!-- Right Side: Booking Form -->
+        <div>
+          <div class="card" style="position: sticky; top: 100px;">
+            <div class="card-body">
+              <h3 class="mb-1">Request this Vehicle</h3>
+              <div class="card-price mb-3">
+                <span id="pkg-price" style="font-size: 2rem; color: var(--primary-dark); font-weight: 700;"></span>
+                <span style="font-size: 1rem; color: var(--text-light);">/ trip</span>
+              </div>
+              
+              <div id="booking-form-wrap">
+                <form id="booking-form">
+                  <div class="grid grid-cols-2" style="gap: 1rem;">
+                    <div class="form-group">
+                      <label>Ride Date</label>
+                      <input type="date" class="form-control" id="b-date" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Passengers</label>
+                      <input type="number" class="form-control" id="b-guests" min="1" required>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Number of Vehicles</label>
+                    <input type="number" class="form-control" id="b-qty" min="1" value="1" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Trip Details</label>
+                    <textarea class="form-control" id="b-message" rows="3" placeholder="Optional..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100" id="submit-btn" style="margin-top: 0.5rem;"><i data-lucide="shopping-cart" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;"></i> Add to Cart</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p style="color: var(--text-light);">&copy; 2026 Courtallam Holidays by Tourver. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/prices.js?v=34"></script>
+  <script src="js/data.js?v=34"></script>
+  <script src="js/main.js?v=34"></script>
+  <script>
+    function robustParseArray(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) {
+        if (val.length === 1 && typeof val[0] === 'string' && (val[0].startsWith('[') || val[0].startsWith('{'))) {
+          try { return robustParseArray(JSON.parse(val[0])); } catch (e) { return val; }
+        }
+        return val.flatMap(item => {
+          if (typeof item === 'string' && (item.startsWith('[') || item.startsWith('{'))) {
+            try { const p = JSON.parse(item); return robustParseArray(p); } catch (e) { return item; }
+          }
+          return item;
+        });
+      }
+      if (typeof val === 'string') {
+        try { return robustParseArray(JSON.parse(val)); } catch (e) {
+          if (val.includes('\n')) return val.split('\n').map(x => x.trim()).filter(Boolean);
+          return [val];
+        }
+      }
+      return [];
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const transportId = urlParams.get('id');
+      
+      if(!transportId) {
+          window.location.href = 'transport.html';
+          return;
+      }
+      
+      let items = appData.transport || [];
+      try {
+        const response = await fetch('/api/transport?t=' + Date.now());
+        const dbItems = await response.json();
+        if (dbItems && dbItems.length > 0) items = dbItems;
+      } catch(e) {}
+      
+      const item = items.find(p => p.id === transportId);
+
+      if (item) {
+        document.getElementById('content-section').style.display = 'block';
+        document.getElementById('pkg-title').textContent = item.name;
+        document.getElementById('pkg-desc').innerHTML = item.description;
+        document.getElementById('pkg-capacity').textContent = item.capacity || 'Not specified';
+        
+        let images = [];
+        try { images = typeof item.images === 'string' ? JSON.parse(item.images) : (item.images || []); } catch(e){}
+        const imgUrl = (images && images.length > 0) ? images[0] : (item.image || 'images/gallery_1.png');
+        document.getElementById('pkg-img').src = imgUrl;
+
+        const pricing = getCurrentPrice(item);
+        window._currentTransportPrice = pricing.price;
+        document.getElementById('pkg-price').innerHTML = `₹${pricing.price.toLocaleString()}`;
+
+        // ── Inclusions ──
+        const incList = document.getElementById('item-inclusions');
+        incList.innerHTML = '';
+        const cleanInclusions = robustParseArray(item.inclusions);
+        if (cleanInclusions.length > 0) {
+          document.getElementById('inclusions-container').style.display = 'block';
+          cleanInclusions.forEach(inc => {
+            incList.innerHTML += `<li style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;"><i data-lucide="check" style="color:var(--primary);"></i> ${inc}</li>`;
+          });
+        }
+  
+        // ── Exclusions ──
+        const excList = document.getElementById('item-exclusions');
+        excList.innerHTML = '';
+        const cleanExclusions = robustParseArray(item.exclusions);
+        if (cleanExclusions.length > 0) {
+          document.getElementById('exclusions-container').style.display = 'block';
+          cleanExclusions.forEach(exc => {
+            excList.innerHTML += `<li style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;"><i data-lucide="x" style="color:var(--error);"></i> ${exc}</li>`;
+          });
+        }
+
+        // ── Transport Terms ──
+        const tContainer = document.getElementById('transport-terms-container');
+        tContainer.innerHTML = '';
+        const cleanTerms = robustParseArray(item.terms);
+        if (cleanTerms.length > 0) {
+          tContainer.innerHTML = cleanTerms.map(t => `<li style="margin-bottom:0.5rem;">${t}</li>`).join('');
+          tContainer.innerHTML = `<ul style="margin:0; padding-left:1.25rem;">${tContainer.innerHTML}</ul>`;
+        } else {
+          tContainer.innerHTML = '<p style="margin:0;">Please contact us for terms and conditions.</p>';
+        }
+
+        // Date restriction
+        const todayStr = new Date().toISOString().split('T')[0];
+        const bDateInput = document.getElementById('b-date');
+        if (bDateInput) {
+            bDateInput.min = todayStr;
+        }
+
+        document.getElementById('booking-form').onsubmit = function(e) {
+          e.preventDefault();
+
+          const qty = parseInt(document.getElementById('b-qty').value) || 1;
+
+          const data = {
+            item_type: 'transport', 
+            id: item.id,
+            name: item.name || item.title || '',
+            image: item.image || (item.images && item.images[0]) || '',
+            check_in: document.getElementById('b-date').value,
+            check_out: document.getElementById('b-date').value,
+            guests: parseInt(document.getElementById('b-guests').value),
+            quantity: qty,
+            message: document.getElementById('b-message').value,
+            price: window._currentTransportPrice || 0,
+            amount: (window._currentTransportPrice || 0) * qty
+          };
+
+          if (window.addToCart) {
+            window.addToCart(data);
+          }
+        };
+
+        lucide.createIcons();
+      } else {
+        window.location.href = 'transport.html';
+      }
+    });
+  </script>
+</body>
+</html>

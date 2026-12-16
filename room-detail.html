@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Details | Courtallam Holidays by Tourver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/nav.css?v=36">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+
+    .gallery-container { position: relative; width: 100%; height: 450px; overflow: hidden; border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg); }
+    .gallery-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; z-index: 1; }
+    .gallery-slide.active { opacity: 1; pointer-events: auto; z-index: 2; }
+    .gallery-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-nav { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; z-index: 10; }
+    .gallery-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; }
+    .gallery-dot.active { background: #fff; }
+    
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 15;
+      transition: all 0.3s ease;
+      opacity: 0.8;
+    }
+    .gallery-arrow:hover {
+      background: rgba(255, 255, 255, 0.4);
+      opacity: 1;
+    }
+    .gallery-arrow.prev { left: 1rem; }
+    .gallery-arrow.next { right: 1rem; }
+
+    .room-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .room-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-container {
+        height: 250px;
+      }
+    }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div style="display: flex; align-items: center;"><img src="images/logo.png" alt="Logo" style="height: 80px; margin-right: 12px; margin-top: -10px; margin-bottom: -10px;"><div style="display: inline-flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.5rem; font-weight: 700; color: inherit; white-space: nowrap;">Courtallam Holidays</span><span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; color: var(--accent); margin-top: 2px; white-space: nowrap;">BY TOURVER</span></div></div>
+      </a>
+      <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link active">Rooms</a>
+        <a href="transport.html" class="nav-link">Transportation</a>
+        <a href="packages.html" class="nav-link">Holiday Packages</a>
+        <a href="sabarimala.html" class="nav-link">Sabarimala</a>
+        <a href="custom-trip.html" class="nav-link">Custom Trip</a>
+        <a href="booking-status.html" class="nav-link">Booking Status</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section section-light" id="content-section" style="display: none;">
+    <div class="container">
+      <a href="rooms.html" class="btn btn-outline mb-4"><i data-lucide="arrow-left"></i> Back to Rooms</a>
+      <div class="room-grid">
+        <div>
+          <div class="gallery-container" id="gallery-root"></div>
+          <div class="flex justify-between items-center mb-1">
+            <h1 id="room-title" style="margin: 0; font-size: 1.8rem; color: var(--text);"></h1>
+          </div>
+          <div id="room-hotel-info" style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-light); margin-bottom: 1.5rem; font-size: 0.95rem; font-weight: 500;">
+            <!-- Hotel Name and Location injected here -->
+          </div>
+          <div style="display: flex; gap: 1.5rem; color: var(--text-light); margin-bottom: 1.5rem; flex-wrap: wrap; font-size: 0.95rem;">
+            <div id="room-capacity-container"><i data-lucide="users" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 4px;"></i> Max Guests: <span id="room-capacity" style="font-weight: 600; color: var(--text);"></span></div>
+            <div id="room-timings-container" style="display: none;"><i data-lucide="clock" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 4px;"></i> Check-in: <strong id="room-checkin-time" style="color: var(--primary);"></strong> | Check-out: <strong id="room-checkout-time" style="color: var(--primary);"></strong></div>
+          </div>
+          <p id="room-desc" style="font-size: 1.1rem; margin-bottom: 2rem;"></p>
+          <div id="inclusions-container" style="display: none;">
+            <h3 class="mt-4 mb-2">Inclusions</h3>
+            <ul id="item-inclusions" style="margin-bottom: 2rem;"></ul>
+          </div>
+          <div id="exclusions-container" style="display: none;">
+            <h3 class="mt-4 mb-2">Not Included</h3>
+            <ul id="item-exclusions" style="margin-bottom: 2rem;"></ul>
+          </div>
+          <h3 class="mb-2">Room Amenities</h3>
+          <div id="room-amenities" style="margin-bottom: 2rem; display: flex; gap: 8px; flex-wrap: wrap;"></div>
+        </div>
+        <div>
+          <div class="card" style="position: sticky; top: 100px;">
+            <div class="card-body">
+              <h3 class="mb-1">Book this Room</h3>
+              <div class="card-price mb-3"><span id="room-price-display" style="font-size: 2rem; color: var(--primary-dark); font-weight: 700;"></span> <span id="room-price-suffix" style="font-size: 1rem; color: var(--text-light);">/ night</span></div>
+              
+              <div id="booking-form-timings" style="display: none; background: var(--bg-soft); padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 1.25rem; font-size: 0.875rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; color: var(--text-light);">
+                  <span>Standard Check-in:</span> <strong id="form-checkin-time" style="color: var(--primary-dark); font-weight: 600;"></strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; color: var(--text-light);">
+                  <span>Standard Check-out:</span> <strong id="form-checkout-time" style="color: var(--primary-dark); font-weight: 600;"></strong>
+                </div>
+              </div>
+
+              <div id="booking-form-wrap">
+                <form id="booking-form">
+                  <div id="weekend-message" style="display:none; background: #e0f2fe; color: #0369a1; padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.85rem; border: 1px solid #bae6fd; font-weight: 500;">
+                    <i data-lucide="info" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 4px;"></i> Weekend prices vary from the weekday prices
+                  </div>
+
+                  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group"><label>Check-in</label><input type="date" class="form-control" id="b-checkin" required></div>
+                    <div class="form-group"><label>Check-out</label><input type="date" class="form-control" id="b-checkout" required></div>
+                  </div>
+                  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group"><label>Guests (total)</label><input type="number" class="form-control" id="b-guests" min="1" value="2" required></div>
+                    <div class="form-group"><label>Number of Rooms</label><input type="number" class="form-control" id="b-qty" min="1" value="1" required></div>
+                  </div>
+                  <div class="form-group"><label>Special Requests</label><textarea class="form-control" id="b-message" rows="2" placeholder="Any specific requirements..."></textarea></div>
+                  <div id="capacity-error" style="display:none; background: #fee2e2; color: #b91c1c; padding: 0.75rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.875rem; border: 1px solid #fca5a5;"></div>
+                  <button type="submit" class="btn btn-primary w-100" id="submit-btn"><i data-lucide="shopping-cart" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;"></i> Add to Cart</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/data.js?v=43"></script>
+  <script src="js/main.js?v=43"></script>
+  <script>
+    function robustParseArray(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) {
+        if (val.length === 1 && typeof val[0] === 'string') {
+          try { 
+            const parsed = JSON.parse(val[0]);
+            if (Array.isArray(parsed)) return robustParseArray(parsed);
+          } catch (e) {}
+        }
+        return val.filter(Boolean);
+      }
+      if (typeof val === 'string') {
+        try { 
+          const parsed = JSON.parse(val); 
+          if (Array.isArray(parsed)) return robustParseArray(parsed);
+        } catch (e) {}
+        if (val.startsWith('[') && val.endsWith(']')) {
+          const inner = val.slice(1, -1).trim();
+          if (!inner) return [];
+          return inner.split(',').map(s => s.replace(/^["']|["']$/g, '').trim()).filter(Boolean);
+        }
+        return val.split(',').map(s => s.trim()).filter(Boolean);
+      }
+      return [val];
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const roomId = urlParams.get('id');
+      const checkinParam = urlParams.get('checkin');
+      const checkoutParam = urlParams.get('checkout');
+      
+      let fetchUrl = `/api/rooms?t=${Date.now()}`;
+      if (checkinParam && checkoutParam) {
+          fetchUrl += `&checkin=${checkinParam}&checkout=${checkoutParam}`;
+      }
+      const response = await fetch(fetchUrl);
+      const rooms = await response.json();
+      const room = rooms.find(r => r.id === roomId);
+
+      if (room) {
+        document.getElementById('content-section').style.display = 'block';
+        if (room.hotel_id) {
+          const backBtn = document.querySelector('.btn-outline.mb-4');
+          if (backBtn) {
+            backBtn.href = `hotel-detail.html?id=${room.hotel_id}${window.location.search ? '&' + window.location.search.substring(1) : ''}`;
+            backBtn.innerHTML = `<i data-lucide="arrow-left"></i> Back to Hotel`;
+          }
+
+          // Fetch hotel details to show location
+          try {
+            const hRes = await fetch(`/api/hotels?t=${Date.now()}`);
+            const hData = await hRes.json();
+            window._hotelMap = {};
+            hData.forEach(h => window._hotelMap[h.id] = h);
+            const hotel = window._hotelMap[room.hotel_id];
+            if (hotel) {
+              document.getElementById('room-hotel-info').innerHTML = `
+                <i data-lucide="building" style="width: 16px; height: 16px; color: var(--primary);"></i> <span style="color: var(--primary);">${hotel.name}</span>
+                <span style="color: #cbd5e1;">|</span>
+                <i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> ${hotel.location || 'Courtallam'}
+              `;
+              lucide.createIcons();
+            }
+          } catch(e) { console.error('Failed to fetch hotel details'); }
+        }
+        document.getElementById('room-title').textContent = room.name;
+        document.getElementById('room-desc').textContent = room.description;
+        document.getElementById('room-capacity').textContent = room.capacity || 'N/A';
+
+        if (room.check_in_time || room.check_out_time) {
+          document.getElementById('room-timings-container').style.display = 'block';
+          document.getElementById('room-checkin-time').textContent = room.check_in_time || '12:00 PM';
+          document.getElementById('room-checkout-time').textContent = room.check_out_time || '11:00 AM';
+
+          document.getElementById('booking-form-timings').style.display = 'block';
+          document.getElementById('form-checkin-time').textContent = room.check_in_time || '12:00 PM';
+          document.getElementById('form-checkout-time').textContent = room.check_out_time || '11:00 AM';
+        }
+
+        function updateRoomPriceDisplay() {
+            const checkinInput = document.getElementById('b-checkin');
+            const checkoutInput = document.getElementById('b-checkout');
+            const ci = checkinInput ? checkinInput.value : '';
+            const co = checkoutInput ? checkoutInput.value : '';
+            
+            let nights = 1;
+            let totalPrice = 0;
+            let totalOriginal = 0;
+            let hasWeekend = false;
+            
+            const errorDiv = document.getElementById('capacity-error');
+            const submitBtn = document.getElementById('submit-btn');
+            const guestsInput = document.getElementById('b-guests');
+            const qtyInput = document.getElementById('b-qty');
+            const guests = guestsInput ? (parseInt(guestsInput.value) || 1) : 1;
+            const qty = qtyInput ? (parseInt(qtyInput.value) || 1) : 1;
+            
+            if (errorDiv) {
+                let baseCapacity = 2;
+                if (room.capacity) {
+                    const capacityStr = String(room.capacity);
+                    const adultMatch = capacityStr.match(/(\d+)\s*Adult/i);
+                    if (adultMatch) {
+                        baseCapacity = parseInt(adultMatch[1]);
+                    } else {
+                        const nums = capacityStr.match(/\d+/);
+                        if (nums) baseCapacity = parseInt(nums[0]);
+                    }
+                }
+                const isCottage = room.category === 'cottages' || (room.name && room.name.toLowerCase().includes('cottage'));
+                const maxAllowed = baseCapacity * qty;
+                
+                if (!isCottage && guests > maxAllowed) {
+                    errorDiv.textContent = `This selection can accommodate a maximum of ${maxAllowed} members total. You have entered ${guests}. Please increase the number of rooms or select another room type.`;
+                    errorDiv.style.display = 'block';
+                    if (submitBtn) submitBtn.disabled = true;
+                } else {
+                    errorDiv.style.display = 'none';
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+            }
+            
+            const pricing = getCurrentPrice(room);
+            const basePrice = pricing.price || 0;
+            const originalPrice = pricing.original || 0;
+
+            if (ci && co) {
+                const date1 = new Date(ci);
+                const date2 = new Date(co);
+                if (!isNaN(date1) && !isNaN(date2)) {
+                    totalPrice = 0;
+                    totalOriginal = 0;
+                    hasWeekend = false;
+                    
+                    let currentDate = new Date(date1);
+                    nights = 0;
+                    while (currentDate < date2) {
+                        nights++;
+                        const dayOfWeek = currentDate.getUTCDay(); // 0 = Sun, 5 = Fri, 6 = Sat
+                        const isWeekend = (dayOfWeek === 0 || dayOfWeek === 5 || dayOfWeek === 6);
+                        if (isWeekend) hasWeekend = true;
+                        
+                        let nightPrice = isWeekend ? 
+                            (room.weekend_price || room.weekday_price || room.price || 0) : 
+                            (room.weekday_price || room.price || 0);
+                        let nightOrig = isWeekend ? 
+                            (room.weekend_original_price || room.weekday_original_price || room.original_price || 0) : 
+                            (room.weekday_original_price || room.original_price || 0);
+                            
+                        totalPrice += parseFloat(nightPrice) || 0;
+                        totalOriginal += parseFloat(nightOrig) || 0;
+                        
+                        currentDate.setDate(currentDate.getDate() + 1);
+                    }
+                    if (nights < 1) {
+                        nights = 1;
+                        totalPrice = basePrice;
+                        totalOriginal = originalPrice;
+                    }
+                } else {
+                    totalPrice = basePrice;
+                    totalOriginal = originalPrice;
+                }
+            } else {
+                totalPrice = basePrice;
+                totalOriginal = originalPrice;
+            }
+            
+            // Use the qty already calculated above
+            totalPrice = totalPrice * qty;
+            totalOriginal = totalOriginal * qty;
+            
+            window._currentTotalPrice = totalPrice;
+
+            let priceHTML = `₹${totalPrice ? totalPrice.toLocaleString() : '0'}`;
+            if (totalOriginal > totalPrice) {
+                priceHTML = `
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <span style="text-decoration: line-through; color: var(--text-light); font-size: 1rem; font-weight: normal;">₹${totalOriginal.toLocaleString()}</span>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                      <span style="color: var(--primary-dark); font-size: 2.5rem; font-weight: 800;">₹${totalPrice.toLocaleString()}</span>
+                    </div>
+                  </div>
+                `;
+            }
+            document.getElementById('room-price-display').innerHTML = priceHTML;
+            document.getElementById('room-price-suffix').textContent = nights > 1 ? `total for ${nights} nights` : '/ night';
+            
+            const msgEl = document.getElementById('weekend-message');
+            if (msgEl) {
+                msgEl.style.display = hasWeekend ? 'block' : 'none';
+            }
+        }
+
+        updateRoomPriceDisplay();
+
+        // Gallery
+        let images = robustParseArray(room.images);
+        if (!Array.isArray(images)) images = [];
+        if (images.length === 0 && room.image) images = [room.image];
+        if (images.length === 0 || (images.length === 1 && !images[0])) {
+          images = ['images/gallery_1.png'];
+        }
+        const galleryRoot = document.getElementById('gallery-root');
+        const imagesJson = JSON.stringify(images).replace(/"/g, '&quot;');
+        galleryRoot.innerHTML = images.map((img, i) => `<div class="gallery-slide ${i===0?'active':''}"><img src="${img}" style="cursor:zoom-in;" onclick="if(window.openImagePreview) window.openImagePreview(${imagesJson}, ${i});"></div>`).join('');
+        if(images.length > 1) {
+            galleryRoot.insertAdjacentHTML('beforeend', `
+                <div class="gallery-nav">
+                    ${images.map((_, i) => `<div class="gallery-dot ${i===0?'active':''}" onclick="switchSlide(${i})"></div>`).join('')}
+                </div>
+                <button class="gallery-arrow prev" onclick="prevSlide()"><i data-lucide="chevron-left"></i></button>
+                <button class="gallery-arrow next" onclick="nextSlide()"><i data-lucide="chevron-right"></i></button>
+            `);
+        }
+
+        const checkinInput = document.getElementById('b-checkin');
+        const checkoutInput = document.getElementById('b-checkout');
+        
+        if (checkinParam) checkinInput.value = checkinParam;
+        if (checkoutParam) checkoutInput.value = checkoutParam;
+
+        function checkDatesAvailability() {
+            updateRoomPriceDisplay();
+            enforceGuestLimit();
+        }
+        
+        function enforceGuestLimit() {
+            const isCottage = room.category === 'cottages' || (room.name && room.name.toLowerCase().includes('cottage'));
+            const qtyInp = document.getElementById('b-qty');
+            const guestInp = document.getElementById('b-guests');
+            if (!qtyInp || !guestInp || isCottage) return;
+            
+            let baseCapacity = 2;
+            if (room.capacity) {
+                const adultMatch = room.capacity.match(/(\d+)\s*Adult/i);
+                if (adultMatch) {
+                    baseCapacity = parseInt(adultMatch[1]);
+                } else {
+                    const nums = room.capacity.match(/\d+/);
+                    if (nums) baseCapacity = parseInt(nums[0]);
+                }
+            }
+            
+            const qty = parseInt(qtyInp.value) || 1;
+            const maxAllowed = baseCapacity * qty;
+            
+            guestInp.max = maxAllowed;
+            if (parseInt(guestInp.value) > maxAllowed) {
+                guestInp.value = maxAllowed;
+            }
+        }
+        
+        checkinInput.addEventListener('change', checkDatesAvailability);
+        checkoutInput.addEventListener('change', checkDatesAvailability);
+        const qtyInput = document.getElementById('b-qty');
+        if (qtyInput) qtyInput.addEventListener('input', checkDatesAvailability);
+        const guestsInput = document.getElementById('b-guests');
+        if (guestsInput) guestsInput.addEventListener('input', checkDatesAvailability);
+        
+        // Enforce on initial load
+        enforceGuestLimit();
+
+        // Date Validation Logic
+        const todayObj = new Date();
+        const localTodayStr = new Date(todayObj.getTime() - (todayObj.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
+        checkinInput.min = localTodayStr;
+        checkoutInput.min = localTodayStr;
+        
+        checkinInput.addEventListener('change', (e) => {
+          const ciDate = e.target.value;
+          checkoutInput.min = ciDate; // Check-out must be after check-in
+          if (checkoutInput.value && checkoutInput.value <= ciDate) {
+            // Auto-advance checkout by 1 day if invalid
+            const nextDay = new Date(ciDate);
+            nextDay.setDate(nextDay.getDate() + 1);
+            checkoutInput.value = nextDay.toISOString().split('T')[0];
+            checkDatesAvailability();
+          }
+        });
+
+        const amContainer = document.getElementById('room-amenities');
+        const parsedAmenities = robustParseArray(room.amenities);
+        parsedAmenities.forEach(am => {
+          if (am && am.trim()) {
+            amContainer.innerHTML += `<span style="background: #f1f5f9; color: #475569; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 500; display: inline-block;">${am}</span>`;
+          }
+        });
+        
+        // ── Inclusions ──
+        const incList = document.getElementById('item-inclusions');
+        incList.innerHTML = '';
+        const cleanInclusions = robustParseArray(room.inclusions);
+        if (cleanInclusions.length > 0) {
+          document.getElementById('inclusions-container').style.display = 'block';
+          cleanInclusions.forEach(inc => {
+            incList.innerHTML += `<li style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;"><i data-lucide="check" style="color:var(--primary);"></i> ${inc}</li>`;
+          });
+        }
+  
+        // ── Exclusions ──
+        const excList = document.getElementById('item-exclusions');
+        excList.innerHTML = '';
+        const cleanExclusions = robustParseArray(room.exclusions);
+        if (cleanExclusions.length > 0) {
+          document.getElementById('exclusions-container').style.display = 'block';
+          cleanExclusions.forEach(exc => {
+            excList.innerHTML += `<li style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;"><i data-lucide="x" style="color:var(--error);"></i> ${exc}</li>`;
+          });
+        }
+
+        document.getElementById('booking-form').onsubmit = (e) => {
+          e.preventDefault();
+          const errorDiv = document.getElementById('capacity-error');
+          errorDiv.style.display = 'none';
+          const guests = parseInt(document.getElementById('b-guests').value);
+          const qty = parseInt(document.getElementById('b-qty').value);
+          
+          let baseCapacity = 2;
+          if (room.capacity) {
+            const adultMatch = room.capacity.match(/(\d+)\s*Adult/i);
+            if (adultMatch) {
+              baseCapacity = parseInt(adultMatch[1]);
+            } else {
+              const nums = room.capacity.match(/\d+/);
+              if (nums) baseCapacity = parseInt(nums[0]);
+            }
+          }
+          
+          const isCottage = room.category === 'cottages' || (room.name && room.name.toLowerCase().includes('cottage'));
+          const maxAllowed = baseCapacity * qty; // Total guests allowed across all selected rooms
+          
+          if (!isCottage && guests > maxAllowed) {
+            const msg = `This selection can accommodate a maximum of ${maxAllowed} members total. You have entered ${guests}. Please increase the number of rooms or select another room type.`;
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+            return;
+          }
+          
+          const hotelData = window._hotelMap ? window._hotelMap[room.hotel_id] : null;
+          const hotelName = hotelData && hotelData.name ? hotelData.name : '';
+          const hotelLoc = hotelData && hotelData.location ? hotelData.location : '';
+
+          const bData = {
+            item_type: 'room',
+            id: room.id,
+            name: room.name || '',
+            image: room.image || (room.images && room.images[0]) || '',
+            check_in:  document.getElementById('b-checkin').value,
+            check_out: document.getElementById('b-checkout').value,
+            guests:    guests,
+            quantity:  qty,
+            message:   document.getElementById('b-message').value,
+            hotel_name: hotelName,
+            hotel_location: hotelLoc,
+            price: Math.round((window._currentTotalPrice || 0) / qty),
+            amount: window._currentTotalPrice || 0
+          };
+
+          if (window.addToCart) {
+            window.addToCart(bData);
+          }
+        };
+
+        lucide.createIcons();
+      }
+    });
+
+    let currentSlideIdx = 0;
+    function switchSlide(idx) {
+        const slides = document.querySelectorAll('.gallery-slide');
+        const dots = document.querySelectorAll('.gallery-dot');
+        if (!slides.length) return;
+        
+        currentSlideIdx = (idx + slides.length) % slides.length;
+        
+        slides.forEach(s => s.classList.remove('active'));
+        dots.forEach(d => d.classList.remove('active'));
+        
+        slides[currentSlideIdx].classList.add('active');
+        if (dots[currentSlideIdx]) dots[currentSlideIdx].classList.add('active');
+    }
+
+    function nextSlide() { switchSlide(currentSlideIdx + 1); }
+    function prevSlide() { switchSlide(currentSlideIdx - 1); }
+    
+    let touchstartX = 0;
+    let touchstartY = 0;
+    let touchendX = 0;
+    const galleryRoot = document.getElementById('gallery-root');
+    if (galleryRoot) {
+        galleryRoot.style.touchAction = 'pan-y'; 
+        galleryRoot.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].clientX;
+            touchstartY = e.changedTouches[0].clientY;
+        }, {passive: true});
+        galleryRoot.addEventListener('touchmove', e => {
+            let diffX = Math.abs(e.changedTouches[0].clientX - touchstartX);
+            let diffY = Math.abs(e.changedTouches[0].clientY - touchstartY);
+            if (diffX > diffY && diffX > 10) {
+                if (e.cancelable) e.preventDefault();
+            }
+        }, {passive: false});
+        galleryRoot.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].clientX;
+            if (touchendX < touchstartX - 40) nextSlide();
+            if (touchendX > touchstartX + 40) prevSlide();
+        });
+    }
+  </script>
+</body>
+</html>
+
+

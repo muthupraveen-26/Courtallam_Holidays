@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Package Details | Courtallam Holidays by Tourver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/nav.css?v=36">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .gallery-container { position: relative; width: 100%; height: 450px; overflow: hidden; border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg); }
+    .gallery-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease; }
+    .gallery-slide.active { opacity: 1; }
+    .gallery-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-nav { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; z-index: 10; }
+    .gallery-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; }
+    .gallery-dot.active { background: #fff; }
+    .gallery-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3); color: white;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 15; transition: all 0.3s ease; opacity: 0.8;
+    }
+    .gallery-arrow:hover { background: rgba(255,255,255,0.4); opacity: 1; }
+    .gallery-arrow.prev { left: 1rem; }
+    .gallery-arrow.next { right: 1rem; }
+    .package-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+    @media (max-width: 768px) {
+      .package-grid { grid-template-columns: 1fr; }
+      .gallery-container { height: 250px; }
+    }
+    .accordion-item { border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 0.5rem; overflow: hidden; }
+    .accordion-header { background: #fff; padding: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; transition: background 0.2s; }
+    .accordion-header:hover { background: var(--bg); }
+    .accordion-content { display: none; padding: 1rem; background: #fff; border-top: 1px solid var(--border); line-height: 1.6; color: var(--text); white-space: pre-wrap; }
+    .accordion-item.active .accordion-content { display: block; }
+    .accordion-item.active .accordion-header { background: var(--bg); color: var(--primary); }
+    .accordion-header i { transition: transform 0.3s ease; }
+    .accordion-item.active .accordion-header i { transform: rotate(180deg); }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div style="display: flex; align-items: center;"><img src="images/logo.png" alt="Logo" style="height: 80px; margin-right: 12px; margin-top: -10px; margin-bottom: -10px;"><div style="display: inline-flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.5rem; font-weight: 700; color: inherit; white-space: nowrap;">Courtallam Holidays</span><span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; color: var(--accent); margin-top: 2px; white-space: nowrap;">BY TOURVER</span></div></div>
+      </a>
+      <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="transport.html" class="nav-link">Transportation</a>
+        <a href="packages.html" class="nav-link active">Holiday Packages</a>
+        <a href="sabarimala.html" class="nav-link">Sabarimala</a>
+        <a href="custom-trip.html" class="nav-link">Custom Trip</a>
+        <a href="booking-status.html" class="nav-link">Booking Status</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section section-light" id="content-section" style="display: none;">
+    <div class="container">
+      <a href="packages.html" class="btn btn-outline mb-4"><i data-lucide="arrow-left"></i> Back to Packages</a>
+      <div class="package-grid">
+        <div>
+          <div class="gallery-container" id="gallery-root"></div>
+          <h1 id="pkg-title"></h1>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <div class="card-meta mb-4"><i data-lucide="clock"></i> <span id="pkg-duration"></span></div>
+            <div id="pkg-capacity-container" class="card-meta mb-4" style="display: none; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 0.3rem 0.6rem; border-radius: 6px; font-weight: 600; align-items: center; gap: 0.4rem;"><i data-lucide="users" style="width: 18px; height: 18px;"></i> <span id="pkg-capacity"></span></div>
+          </div>
+          <p id="pkg-desc" style="font-size: 1.1rem;"></p>
+          <div id="pkg-transport-section" style="display: none; margin-bottom: 2rem;">
+            <h3 class="mt-4 mb-2">Mode of Transport</h3>
+            <div style="display: flex; align-items: center; gap: 1rem; background: var(--bg-soft); padding: 1rem 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
+               <i id="pkg-transport-icon" data-lucide="car" style="width: 32px; height: 32px; color: var(--primary);"></i>
+               <span id="pkg-transport-text" style="font-size: 1.1rem; font-weight: 600; color: var(--primary-dark);"></span>
+            </div>
+          </div>
+
+          <div id="inclusions-container" style="display: none;">
+            <h3 class="mt-4 mb-2">Inclusions</h3>
+            <ul id="pkg-inclusions" style="margin-bottom: 2rem;"></ul>
+          </div>
+          <div id="exclusions-container" style="display: none;">
+            <h3 class="mt-4 mb-2">Not Included</h3>
+            <ul id="pkg-exclusions" style="margin-bottom: 2rem;"></ul>
+          </div>
+
+          <h3 class="mb-2">Day-wise Itinerary</h3>
+          <div id="pkg-itinerary"></div>
+        </div>
+        <div>
+          <div class="card" style="position: sticky; top: 100px;">
+            <div class="card-body">
+              <h3 class="mb-1">Book this Package</h3>
+              <div class="card-price mb-3"><span id="pkg-price-display" style="font-size: 2rem; color: var(--primary-dark); font-weight: 700;"></span> <span id="pkg-price-suffix" style="font-size: 1rem; color: var(--text-light);">/ person</span></div>
+              <form id="booking-form">
+                <div class="form-group"><label>Date of Arrival</label><input type="date" class="form-control" id="b-date" required></div>
+                <div class="form-group"><label>Number of Guests</label><input type="number" class="form-control" id="b-guests" min="1" value="1" required></div>
+                <div class="form-group"><label>Special Requests</label><textarea class="form-control" id="b-message" rows="2" placeholder="Any specific requirements..."></textarea></div>
+                <div id="capacity-error" style="display:none; background: #fee2e2; color: #b91c1c; padding: 0.75rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.875rem; border: 1px solid #fca5a5;"></div>
+                <button type="submit" class="btn btn-primary w-100" id="submit-btn"><i data-lucide="shopping-cart" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;"></i> Add to Cart</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/data.js?v=34"></script>
+  <script src="js/main.js?v=34"></script>
+  <script>
+    function robustParseArray(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) {
+        if (val.length === 1 && typeof val[0] === 'string') {
+          try { 
+            const parsed = JSON.parse(val[0]);
+            if (Array.isArray(parsed)) return robustParseArray(parsed);
+          } catch (e) {}
+        }
+        return val.filter(Boolean);
+      }
+      if (typeof val === 'string') {
+        try { 
+          const parsed = JSON.parse(val); 
+          if (Array.isArray(parsed)) return robustParseArray(parsed);
+        } catch (e) {}
+        if (val.startsWith('[') && val.endsWith(']')) {
+          const inner = val.slice(1, -1).trim();
+          if (!inner) return [];
+          return inner.split(',').map(s => s.replace(/^["']|["']$/g, '').trim()).filter(Boolean);
+        }
+        return val.split(',').map(s => s.trim()).filter(Boolean);
+      }
+      return [val];
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const pkgId = urlParams.get('id');
+
+      let pkg;
+      try {
+        const res = await fetch(`/api/packages?t=${Date.now()}`);
+        if (res.ok) {
+          const pkgs = await res.json();
+          pkg = pkgs.find(p => p.id === pkgId);
+        }
+      } catch (error) {
+        console.error('Fetch failed, using static fallback', error);
+      }
+
+      if (!pkg && typeof appData !== 'undefined' && appData.packages) {
+        pkg = appData.packages.find(p => p.id === pkgId);
+      }
+
+      if (!pkg) return;
+
+      document.getElementById('content-section').style.display = 'block';
+      document.getElementById('pkg-title').textContent = pkg.title;
+      document.getElementById('pkg-duration').textContent = pkg.duration || '';
+      document.getElementById('pkg-desc').textContent = pkg.description || '';
+
+      // ── Price display ──
+      function updatePackagePriceDisplay(guests) {
+        guests = Math.max(1, parseInt(guests) || 1);
+        const pricing = getCurrentPrice(pkg);
+        const basePrice = pricing.price;
+        const totalPrice = basePrice * guests;
+        window._currentPackageTotalPrice = totalPrice;
+        let priceHTML = `₹${totalPrice.toLocaleString()}`;
+        if (pkg.is_offer && pricing.original && pricing.original > basePrice) {
+          const totalOriginal = pricing.original * guests;
+          priceHTML = `
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <span style="text-decoration:line-through;color:var(--text-light);font-size:1rem;font-weight:normal;">₹${totalOriginal.toLocaleString()}</span>
+              <div style="display:flex;align-items:center;gap:1rem;">
+                <span style="color:var(--primary-dark);font-size:2.5rem;font-weight:800;">₹${totalPrice.toLocaleString()}</span>
+              </div>
+            </div>`;
+        }
+        document.getElementById('pkg-price-display').innerHTML = priceHTML;
+        document.getElementById('pkg-price-suffix').textContent = guests > 1 ? `total for ${guests} guests` : '/ person';
+      }
+      updatePackagePriceDisplay(1);
+      const guestsInput = document.getElementById('b-guests');
+      if (guestsInput) {
+        guestsInput.addEventListener('input', e => updatePackagePriceDisplay(e.target.value));
+      }
+
+      // ── Gallery ──
+      let images = [];
+      try { images = pkg.images ? (typeof pkg.images === 'string' ? JSON.parse(pkg.images) : pkg.images) : [pkg.image]; } catch(e) { images = [pkg.image]; }
+      if (!Array.isArray(images) || images.length === 0) images = [pkg.image];
+      const galleryRoot = document.getElementById('gallery-root');
+      galleryRoot.innerHTML = images.map((img, i) => `<div class="gallery-slide ${i===0?'active':''}"><img src="${img}"></div>`).join('');
+      if (images.length > 1) {
+        galleryRoot.insertAdjacentHTML('beforeend', `
+          <div class="gallery-nav">${images.map((_, i) => `<div class="gallery-dot ${i===0?'active':''}" onclick="switchSlide(${i})"></div>`).join('')}</div>
+          <button class="gallery-arrow prev" onclick="prevSlide()"><i data-lucide="chevron-left"></i></button>
+          <button class="gallery-arrow next" onclick="nextSlide()"><i data-lucide="chevron-right"></i></button>
+        `);
+      }
+
+      // ── Capacity Badge ──
+      const capCont = document.getElementById('pkg-capacity-container');
+      const capSpan = document.getElementById('pkg-capacity');
+      let capText = '';
+      if (pkg.has_min_capacity && pkg.has_max_capacity) {
+        capText = `${pkg.min_persons} - ${pkg.max_persons} Persons`;
+      } else if (pkg.has_min_capacity) {
+        capText = `Min ${pkg.min_persons} Persons`;
+      } else if (pkg.has_max_capacity) {
+        capText = `Max ${pkg.max_persons} Persons`;
+      }
+      if (capText && capCont && capSpan) {
+        capSpan.textContent = capText;
+        capCont.style.display = 'flex';
+      } else if (capCont) {
+        capCont.style.display = 'none';
+      }
+
+      // ── Transport Section ──
+      const transSec = document.getElementById('pkg-transport-section');
+      const transText = document.getElementById('pkg-transport-text');
+      const transIcon = document.getElementById('pkg-transport-icon');
+      if (pkg.mode_of_transport && transSec && transText) {
+        transText.textContent = pkg.mode_of_transport;
+        transSec.style.display = 'block';
+        
+        let iconName = 'car';
+        const type = pkg.mode_of_transport.toLowerCase();
+        if (type.includes('auto')) iconName = 'car-front'; // lucide doesn't have an auto rickshaw, car-front works ok
+        else if (type.includes('van') || type.includes('urbania')) iconName = 'bus-front';
+        else if (type.includes('cab')) iconName = 'car-taxi-front';
+        
+        if (transIcon) transIcon.setAttribute('data-lucide', iconName);
+      } else if (transSec) {
+        transSec.style.display = 'none';
+      }
+
+      // ── Inclusions ──
+      const incList = document.getElementById('pkg-inclusions');
+      incList.innerHTML = '';
+      const cleanInclusions = robustParseArray(pkg.inclusions).filter(inc =>
+        !(typeof inc === 'string' && inc.startsWith('__MIN_PERSONS__:'))
+      );
+      if (cleanInclusions.length > 0) {
+        document.getElementById('inclusions-container').style.display = 'block';
+        cleanInclusions.forEach(inc => {
+          incList.innerHTML += `<li style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;"><i data-lucide="check" style="color:var(--primary);"></i> ${inc}</li>`;
+        });
+      }
+
+      // ── Exclusions ──
+      const excList = document.getElementById('pkg-exclusions');
+      excList.innerHTML = '';
+      const cleanExclusions = robustParseArray(pkg.exclusions);
+      if (cleanExclusions.length > 0) {
+        document.getElementById('exclusions-container').style.display = 'block';
+        cleanExclusions.forEach(exc => {
+          excList.innerHTML += `<li style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;"><i data-lucide="x" style="color:var(--error);"></i> ${exc}</li>`;
+        });
+      }
+
+      // ── Itinerary ──
+      const itinContainer = document.getElementById('pkg-itinerary');
+      itinContainer.innerHTML = '';
+      const parsedItinerary = robustParseArray(pkg.itinerary);
+      if (Array.isArray(parsedItinerary) && parsedItinerary.length > 0) {
+        parsedItinerary.forEach((day, index) => {
+          let desc = day.desc || day.description || 'No description provided.';
+          if (typeof desc === 'string') desc = desc.replaceAll('\\n', '\n');
+          itinContainer.innerHTML += `
+            <div class="accordion-item ${index === 0 ? 'active' : ''}">
+              <div class="accordion-header">Day ${day.day || (index + 1)}: ${day.title || 'Activities'} <i data-lucide="chevron-down"></i></div>
+              <div class="accordion-content" style="white-space:pre-wrap;"><p style="white-space:pre-wrap;margin:0;line-height:1.6;">${desc}</p></div>
+            </div>`;
+        });
+      } else {
+        itinContainer.innerHTML = '<p style="color:var(--text-light);">Itinerary details are not available for this package.</p>';
+      }
+
+      // ── Block past dates ──
+      const bDateInput = document.getElementById('b-date');
+      if (bDateInput) {
+        const todayStr = new Date().toISOString().split('T')[0];
+        bDateInput.min = todayStr;
+        bDateInput.value = '';
+      }
+
+      // ── Booking form submission ──
+      document.getElementById('booking-form').onsubmit = function(e) {
+        e.preventDefault();
+
+        const guests = parseInt(document.getElementById('b-guests').value) || 1;
+        const errorDiv = document.getElementById('capacity-error');
+        if (errorDiv) errorDiv.style.display = 'none';
+
+        const hasMin = !!pkg.has_min_capacity;
+        const minVal = parseInt(pkg.min_persons) || 0;
+        const hasMax = !!pkg.has_max_capacity;
+        const maxVal = parseInt(pkg.max_persons) || 0;
+
+        if (hasMin && guests < minVal) {
+          const msg = `<strong>Attention:</strong> This package requires a minimum of <strong>${minVal} person${minVal > 1 ? 's' : ''}</strong>. You have selected only <strong>${guests}</strong>. Please increase the number of guests to proceed.`;
+          if (errorDiv) {
+            errorDiv.innerHTML = msg;
+            errorDiv.style.display = 'block';
+            errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            alert(`Minimum ${minVal} person${minVal > 1 ? 's' : ''} required. You selected ${guests}.`);
+          }
+          return;
+        }
+        if (hasMax && guests > maxVal) {
+          const msg = `<strong>Attention:</strong> This package allows a maximum of <strong>${maxVal} person${maxVal > 1 ? 's' : ''}</strong>. You have entered <strong>${guests}</strong>. Please reduce the number of guests to proceed.`;
+          if (errorDiv) {
+            errorDiv.innerHTML = msg;
+            errorDiv.style.display = 'block';
+            errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            alert(`Maximum ${maxVal} person${maxVal > 1 ? 's' : ''} allowed. You entered ${guests}.`);
+          }
+          return;
+        }
+
+        // ── Collect data ──
+        let images = [];
+        try { images = typeof pkg.images === 'string' ? JSON.parse(pkg.images) : (pkg.images || []); } catch(e){}
+        const imgUrl = (images && images.length > 0) ? images[0] : (pkg.image || 'images/gallery_1.png');
+
+        const data = {
+          item_type: 'package',
+          id: pkg.id,
+          name: pkg.title || '',
+          image: imgUrl,
+          check_in: document.getElementById('b-date').value,
+          check_out: document.getElementById('b-date').value,
+          guests: guests,
+          quantity: 1,
+          message: document.getElementById('b-message').value,
+          price: (window._currentPackageTotalPrice || 0) / guests,
+          amount: window._currentPackageTotalPrice || 0
+        };
+
+        if (window.addToCart) {
+          window.addToCart(data);
+        }
+      };
+
+      lucide.createIcons();
+      initAccordion();
+    });
+
+    function initAccordion() {
+      document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+          const item = header.parentElement;
+          const isActive = item.classList.contains('active');
+          document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+          if (!isActive) item.classList.add('active');
+        });
+      });
+    }
+
+    let currentSlideIdx = 0;
+    function switchSlide(idx) {
+      const slides = document.querySelectorAll('.gallery-slide');
+      const dots = document.querySelectorAll('.gallery-dot');
+      if (!slides.length) return;
+      currentSlideIdx = (idx + slides.length) % slides.length;
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active'));
+      slides[currentSlideIdx].classList.add('active');
+      if (dots[currentSlideIdx]) dots[currentSlideIdx].classList.add('active');
+    }
+    function nextSlide() { switchSlide(currentSlideIdx + 1); }
+    function prevSlide() { switchSlide(currentSlideIdx - 1); }
+    
+    let touchstartX = 0;
+      let touchstartY = 0;
+      let touchendX = 0;
+      const galleryRoot = document.getElementById('gallery-root');
+      if (galleryRoot) {
+          galleryRoot.style.touchAction = 'pan-y'; 
+          galleryRoot.addEventListener('touchstart', e => {
+              touchstartX = e.changedTouches[0].clientX;
+              touchstartY = e.changedTouches[0].clientY;
+          }, {passive: true});
+          galleryRoot.addEventListener('touchmove', e => {
+              let diffX = Math.abs(e.changedTouches[0].clientX - touchstartX);
+              let diffY = Math.abs(e.changedTouches[0].clientY - touchstartY);
+              if (diffX > diffY && diffX > 10) {
+                  if (e.cancelable) e.preventDefault();
+              }
+          }, {passive: false});
+          galleryRoot.addEventListener('touchend', e => {
+              touchendX = e.changedTouches[0].clientX;
+              if (touchendX < touchstartX - 40) nextSlide();
+              if (touchendX > touchstartX + 40) prevSlide();
+          });
+      }
+  </script>
+
+<script>
+  // Real-time Analytics Tracker
+  window.addEventListener('load', () => {
+    fetch('/api/track-view', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: window.location.pathname })
+    }).catch(e => console.error('Analytics error:', e));
+  });
+</script>
+</body>
+
+</html>

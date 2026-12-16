@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Booking & Enquiry Status | Courtallam Holidays</title>
+  <meta name="description" content="Track your room, transport, holiday package or Sabarimala yatra enquiry & booking status with Courtallam Holidays.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/main.css?v=34">
+  <link rel="stylesheet" href="css/nav.css?v=36">
+  <link rel="stylesheet" href="css/components.css?v=34">
+  <style>
+    .search-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .status-result-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .timeline-wrap {
+      display: flex;
+      justify-content: space-between;
+      margin: 2.5rem 0;
+      position: relative;
+    }
+    .timeline-wrap::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border);
+      z-index: 1;
+    }
+    .timeline-step {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 16%;
+    }
+    .t-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--border);
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      transition: all 0.25s;
+    }
+    .t-dot.completed, .t-dot.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .t-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+    .t-label.active {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .info-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      background: var(--bg);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      margin-top: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .info-item span {
+      display: block;
+      color: var(--text-light);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .info-item strong {
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+    @media (max-width: 650px) {
+      .timeline-step { width: 16%; }
+      .t-label { font-size: 0.65rem; }
+      .info-summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div style="display:flex;align-items:center;">
+          <img src="images/logo.png" alt="Logo" style="height:52px;margin-right:10px;">
+          <div style="display:inline-flex;flex-direction:column;line-height:1;">
+            <span style="font-size:1.35rem;font-weight:700;color:inherit;white-space:nowrap;">Courtallam Holidays</span>
+            <span style="font-size:0.68rem;font-weight:600;letter-spacing:2.5px;color:var(--accent);margin-top:2px;white-space:nowrap;">BY TOURVER</span>
+          </div>
+        </div>
+      </a>
+      <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="transport.html" class="nav-link">Transportation</a>
+        <a href="packages.html" class="nav-link">Holiday Packages</a>
+        <a href="sabarimala.html" class="nav-link">Sabarimala</a>
+        <a href="custom-trip.html" class="nav-link">Custom Trip</a>
+        <a href="booking-status.html" class="nav-link active">Booking Status</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header Banner -->
+  <header class="section section-dark text-center" style="padding: var(--spacing-2xl) 0;">
+    <div class="container">
+      <h1 style="color: #ffffff !important; opacity: 1 !important; visibility: visible !important;">Booking Status</h1>
+      <p style="max-width: 600px; margin: 0 auto; color: rgba(255,255,255,0.92) !important;">Track real-time updates and status progress for your Courtallam travel requests.</p>
+    </div>
+  </header>
+
+  <!-- Content Section -->
+  <section class="section section-light">
+    <div class="container" style="max-width: 850px;">
+
+      <div class="search-card">
+        <form id="statusSearchForm" onsubmit="checkStatus(event)">
+          <div class="grid grid-cols-2 gap-2" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="form-group" style="grid-column: span 1;">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Enquiry Code or Booking ID *</label>
+              <input type="text" id="searchCode" class="form-control" placeholder="e.g. CH-ENQ-2026-1234 or CH-2026-00001" required>
+            </div>
+            <div class="form-group" style="grid-column: span 1;">
+              <label style="font-weight:600; margin-bottom:0.4rem; display:block;">Mobile Number (for verification)</label>
+              <input type="tel" id="searchPhone" class="form-control" placeholder="e.g. 9876543210">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:1rem; margin-top:1.25rem;">
+            <i data-lucide="search" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;"></i> Check Status
+          </button>
+        </form>
+      </div>
+
+      <div class="status-result-card" id="statusResultCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <h3 style="margin:0; color:var(--primary-dark); font-size:1.4rem;" id="resId">CH-ENQ-2026-0001</h3>
+            <p style="margin:4px 0 0; color:var(--text-light);" id="resCustomer">Customer Name</p>
+          </div>
+          <span id="resBadge" style="background:#e0f2fe; color:#0369a1; padding:6px 16px; border-radius:20px; font-weight:700; font-size:0.85rem;">New Request</span>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-step">
+            <div class="t-dot" id="dot1">1</div>
+            <div class="t-label" id="lbl1">Enquiry Received</div>
+          </div>
+          <div class="timeline-step">
+            <div class="t-dot" id="dot2">2</div>
+            <div class="t-label" id="lbl2">Quotation Sent</div>
+          </div>
+          <div class="timeline-step">
+            <div class="t-dot" id="dot3">3</div>
+            <div class="t-label" id="lbl3">Advance Received</div>
+          </div>
+          <div class="timeline-step">
+            <div class="t-dot" id="dot4">4</div>
+            <div class="t-label" id="lbl4">Booking Confirmed</div>
+          </div>
+          <div class="timeline-step">
+            <div class="t-dot" id="dot5">5</div>
+            <div class="t-label" id="lbl5">Upcoming Trip</div>
+          </div>
+          <div class="timeline-step">
+            <div class="t-dot" id="dot6">6</div>
+            <div class="t-label" id="lbl6">Completed</div>
+          </div>
+        </div>
+
+        <div class="info-summary-grid">
+          <div class="info-item">
+            <span>Service Category</span>
+            <strong id="resService">-</strong>
+          </div>
+          <div class="info-item">
+            <span>Travel / Check-in Date</span>
+            <strong id="resDate">-</strong>
+          </div>
+          <div class="info-item">
+            <span>Total Amount</span>
+            <strong id="resTotal">-</strong>
+          </div>
+          <div class="info-item">
+            <span>Balance Outstanding</span>
+            <strong id="resBalance">-</strong>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem; text-align:center;">
+          <a id="waContactBtn" href="https://wa.me/917339284010" target="_blank" class="btn" style="background:#25D366; color:white; padding:12px 24px; text-decoration:none; font-weight:600; display:inline-block;"><i data-lucide="message-square" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;"></i> Chat on WhatsApp for Assistance</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container grid grid-cols-3">
+      <div>
+        <a href="index.html" class="nav-brand mb-2" style="padding: 0;">
+          <div style="display: flex; align-items: center;"><img src="images/logo.png" alt="Logo"
+              style="height: 80px; margin-right: 12px; margin-top: -10px; margin-bottom: -10px;">
+            <div style="display: inline-flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.5rem; font-weight: 700; color: inherit; white-space: nowrap;">Courtallam Holidays</span><span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 3px; color: var(--accent); margin-top: 2px; white-space: nowrap;">BY TOURVER</span>
+            </div>
+          </div>
+        </a>
+        <p style="color: var(--text-light); max-width: 300px;">Your trusted partner for memorable stays and experiences in the Spa of South India.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="packages.html">Travel Packages</a>
+          <a href="rooms.html">Rooms & Stays</a>
+          <a href="transport.html">Transport</a>
+          <a href="sabarimala.html">Sabarimala</a>
+          <a href="custom-trip.html">Custom Trip</a>
+          <a href="booking-status.html">Booking Status</a>
+          <a href="about.html">About Us</a>
+        </div>
+      </div>
+      <div>
+        <h3>Contact Info</h3>
+        <div class="footer-links" style="gap: var(--spacing-md);">
+          <div style="display: flex; gap: 10px; color: var(--text-light);" class="contact-phone-text">
+            <i data-lucide="phone"></i> +91 73392 84010
+          </div>
+          <div style="display: flex; gap: 10px; color: var(--text-light);" class="contact-email-text">
+            <i data-lucide="mail"></i> bookings@courtallamseasons.com
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom"
+      style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>&copy; 2026 Courtallam Holidays by Tourver. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Mobile nav toggle
+    const toggle = document.querySelector('.mobile-toggle');
+    const links = document.querySelector('.nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', () => {
+        links.classList.toggle('active');
+      });
+    }
+
+    async function checkStatus(e) {
+      e.preventDefault();
+      const code = document.getElementById('searchCode').value.trim();
+      const phone = document.getElementById('searchPhone').value.trim();
+      const btn = e.target.querySelector('button');
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+
+      try {
+        const res = await fetch(`/api/booking-status?code=${encodeURIComponent(code)}&phone=${encodeURIComponent(phone)}`);
+        const data = await res.json();
+        if (data.status === 'error') {
+          alert(data.message);
+          document.getElementById('statusResultCard').style.display = 'none';
+        } else {
+          displayResult(data);
+        }
+      } catch (err) {
+        alert('Unable to connect to server.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Check Status";
+      }
+    }
+
+    function displayResult(data) {
+      const card = document.getElementById('statusResultCard');
+      card.style.display = 'block';
+
+      document.getElementById('resId').textContent = data.id;
+      document.getElementById('resCustomer').textContent = data.customer_name || 'Valued Guest';
+      document.getElementById('resBadge').textContent = data.status;
+      document.getElementById('resService').textContent = data.service || 'Travel Booking';
+      document.getElementById('resDate').textContent = data.check_in || data.travel_date || 'TBD';
+      document.getElementById('resTotal').textContent = data.total_amount ? `₹${data.total_amount}` : 'Quote Pending';
+      document.getElementById('resBalance').textContent = data.balance_amount ? `₹${data.balance_amount}` : '₹0';
+
+      // Calculate progress level (1 to 6)
+      let level = 1;
+      const st = (data.status || '').toLowerCase();
+      if (st.includes('quot') || st.includes('contacted')) level = 2;
+      if (st.includes('advance') || st.includes('partially paid')) level = 3;
+      if (st.includes('confirm')) level = 4;
+      if (st.includes('upcoming') || st.includes('fully paid')) level = 5;
+      if (st.includes('completed')) level = 6;
+
+      for (let i = 1; i <= 6; i++) {
+        const dot = document.getElementById(`dot${i}`);
+        const lbl = document.getElementById(`lbl${i}`);
+        if (dot) dot.className = 't-dot ' + (i <= level ? 'completed' : '');
+        if (lbl) lbl.className = 't-label ' + (i === level ? 'active' : '');
+      }
+
+      document.getElementById('waContactBtn').href = `https://wa.me/917339284010?text=Hi%20Courtallam%20Holidays,%20inquiring%20about%20Status%20of%20${data.id}`;
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
